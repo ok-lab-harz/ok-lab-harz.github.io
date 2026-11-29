@@ -1,0 +1,86 @@
+# OK Lab Harz
+
+Ein offenes Lab für **Offene Daten, Freie Software und Open Government** im Landkreis Harz
+(Halberstadt, Wernigerode, Quedlinburg, Blankenburg, Thale, Harzgerode, Oberharz am Brocken und Umgebung).
+
+Vorbild sind die OK Labs im Netzwerk [Code for Germany](https://codefor.de/). Der Code stammt aus dem
+[OK Lab Börde](https://github.com/ok-lab-boerde/ok-lab-boerde.github.io) und wurde auf eine zentrale Konfiguration umgestellt.
+
+## Ein Landkreis, eine Konfiguration
+
+Alles, was die Seite an den Landkreis bindet, steht in [`scripts/region.py`](scripts/region.py):
+Kreisschlüssel (AGS 15085), OSM-Relation, Namen und Textbausteine, Kreisstadt, Basis-URL, Markenname,
+UKREIS für den Unfallatlas, Landkreisname im Marktstammdatenregister, DWD-Stationen für den Dürremonitor,
+Pendelziele und welche Module eingeschaltet sind. Alle Skripte lesen von dort.
+Die von Hand gepflegten Seiten (`index.html`, `impressum.html`, `datenschutz.html`, `404.html`, `feedback/`,
+`betriebe/index.html`, `energiewende/index.html`, `unfallatlas/index.html`) enthalten Name und Adresse direkt.
+
+## Inhalt dieses Repositorys
+
+| Pfad | Inhalt |
+| --- | --- |
+| `index.html`, `css/`, `assets/` | Statische Website des Labs |
+| `impressum.html`, `datenschutz.html` | Pflichtseiten (**Platzhalter, vor Veröffentlichung ausfüllen**) |
+| `docs/projektideen.md` | Projektideen für den Harz |
+| `orte/`, `betriebe/`, `leben/` | Ortssteckbriefe, Betriebe-Karte mit Karten-Check, „Leben im Harz“ (erzeugt von `scripts/orte/`, siehe [orte/README.md](orte/README.md)) |
+| `wahlen/` | Wahlatlas: alle Landtags-, Bundestags- und Europawahlen seit 1990 je Gemeinde, über die Nachfolge-AGS des Statistischen Landesamts auf die heutigen 20 Gemeinden umgerechnet (erzeugt von `scripts/wahlen/build.py`, nur nach neuen Wahlen) |
+| `duerre/` | Dürremonitor: tägliche Bodenfeuchte des DWD für Quedlinburg, Huy-Pabstorf, Wernigerode und Harzgerode (erzeugt von `scripts/duerre/build.py`) |
+| `quiz/` | Harz-Quiz: Gemeinden, Ortsteile und Orte auf der Karte finden (erzeugt von `scripts/quiz/build.py`) |
+| `unfallatlas/` | Unfallatlas (Karte, Daten, eigene [README](unfallatlas/README.md)), aufbereitet von `scripts/unfallatlas/build.py` |
+| `energiewende/` | Energiewende-Monitor, Daten von `scripts/fetch_mastr.py` |
+| `assets/gemeinden.geojson` | Vereinfachte Gemeindegrenzen (VG250) für Wahlatlas und Quiz, erzeugt von `scripts/orte/build.py` |
+| `sitemap.xml`, `robots.txt` | Für Suchmaschinen (Sitemap wird von `scripts/orte/build.py` erzeugt) |
+| `.github/workflows/` | Automatische Aktualisierung: Dürre täglich, Orte und Quiz wöchentlich, Energiewende monatlich, Unfallatlas jährlich |
+| `logo/` | Logo als SVG |
+
+Noch nicht eingeschaltet (`MODULE` in `scripts/region.py`): Veranstaltungen, Feuerwehren, Hofläden, Zeitschichten, Ratskarte.
+
+## Daten neu erzeugen
+
+Nur Python mit Standardbibliothek. Reihenfolge beim ersten Mal:
+
+```bash
+python scripts/orte/fetch.py        # OSM (Overpass) und VG250, höchstens einmal pro Woche
+python scripts/fetch_mastr.py       # Energiewende
+python scripts/unfallatlas/build.py # Unfallatlas
+python scripts/duerre/build.py      # Dürremonitor
+python scripts/wahlen/build.py      # Wahlatlas (braucht assets/gemeinden.geojson)
+python scripts/orte/build.py        # Seiten, Gemeindegrenzen und Sitemap (nach dem Wahlatlas noch einmal)
+python scripts/quiz/build.py        # Quiz
+```
+
+## Website lokal ansehen
+
+```bash
+python -m http.server 8000
+```
+
+Dann http://localhost:8000 aufrufen.
+
+## Veröffentlichen (GitHub Pages)
+
+1. GitHub-Organisation (z. B. `ok-lab-harz`) und Repository `ok-lab-harz.github.io` anlegen und pushen.
+2. Unter *Settings → Pages* den Branch `main` und den Ordner `/` auswählen.
+3. Vorher alle Stellen mit `TODO` bzw. `[Platzhalter]` ausfüllen: Impressum, Datenschutz, Kontakt.
+4. Heißen Organisation oder Repository anders, `REPO` in `scripts/region.py` sowie die GitHub-Links in den statischen Seiten anpassen.
+5. Die Basis-URL ist bereits `https://oklab-harz.de` (Wunsch-Domain, noch nicht registriert). Nach der Registrierung eine Datei `CNAME` mit `oklab-harz.de` anlegen und die Domain in *Settings → Pages* eintragen. Bis dahin zeigen Canonical-Links und Sitemap auf die noch nicht erreichbare Domain.
+
+Die Seite lädt bewusst keine externen Schriften oder Skripte, nur auf Kartenseiten die Kacheln von OpenStreetMap.
+
+## Datenquellen und Lizenzen
+
+- OpenStreetMap: © OpenStreetMap-Mitwirkende, [ODbL](https://opendatacommons.org/licenses/odbl/)
+- Gemeindegrenzen: Verwaltungsgebiete 1:250 000 (VG250), © GeoBasis-DE / BKG, [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0)
+- Wahlergebnisse: © Statistisches Landesamt Sachsen-Anhalt, Halle (Saale)
+- Bodenfeuchte und Klima: Deutscher Wetterdienst, Nutzung nach GeoNutzV
+- Unfallatlas: Statistische Ämter des Bundes und der Länder, dl-de/by-2-0
+- Marktstammdatenregister: Bundesnetzagentur, dl-de/by-2-0
+
+## Mitmachen
+
+Alle sind willkommen: Entwickler:innen, Designer:innen, Daten-Interessierte, Verwaltung, Journalist:innen und neugierige Bürger:innen.
+Ideen und Fragen bitte als Issue eintragen. Wir orientieren uns am [Code of Conduct von Code for Germany](https://codefor.de/grundsaetze/).
+
+## Lizenz
+
+Inhalte: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) · Code: MIT (siehe `LICENSE`)

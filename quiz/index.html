@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harz-Quiz: Gemeinden und Orte im Landkreis Harz finden | OK Lab Harz</title>
+  <meta name="description" content="Kennst du den Harz? Finde die 20 Gemeinden und 102 Ortsteile des Landkreises auf der Karte. Kostenloses Kartenquiz ohne Anmeldung, auch für den Unterricht.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://oklab-harz.de/quiz/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OK Lab Harz">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Harz-Quiz: Gemeinden und Orte im Landkreis Harz finden">
+  <meta property="og:description" content="Kennst du den Harz? Finde die 20 Gemeinden und 102 Ortsteile des Landkreises auf der Karte. Kostenloses Kartenquiz ohne Anmeldung, auch für den Unterricht.">
+  <meta property="og:url" content="https://oklab-harz.de/quiz/">
+  <meta property="og:image" content="https://oklab-harz.de/assets/og-bild.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo und Schriftzug OK Lab Harz">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/assets/orte.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Quiz", "name": "Harz-Quiz: Kennst du deinen Landkreis?", "description": "Kartenquiz zu den 20 Gemeinden und 102 Ortsteilen im Landkreis Harz.", "url": "https://oklab-harz.de/quiz/", "inLanguage": "de", "isAccessibleForFree": true, "educationalLevel": "Grundschule bis Erwachsene", "about": {"@type": "Place", "name": "Landkreis Harz, Sachsen-Anhalt"}, "creator": {"@type": "Organization", "name": "OK Lab Harz", "url": "https://oklab-harz.de/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viele Gemeinden hat der Landkreis Harz?", "acceptedAnswer": {"@type": "Answer", "text": "Der Landkreis Harz in Sachsen-Anhalt hat 20 Gemeinden. Kreisstadt ist Halberstadt."}}, {"@type": "Question", "name": "Welche ist die größte Gemeinde im Landkreis Harz?", "acceptedAnswer": {"@type": "Answer", "text": "Nach Fläche ist Oberharz am Brocken mit rund 269 km² die größte Gemeinde, Groß Quenstedt mit rund 16 km² die kleinste."}}, {"@type": "Question", "name": "Welche Gemeinde hat die meisten Ortsteile?", "acceptedAnswer": {"@type": "Answer", "text": "Osterwieck mit 15 Ortsteilen laut OpenStreetMap."}}, {"@type": "Question", "name": "Werden beim Quiz Daten gespeichert?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Das Quiz läuft vollständig in deinem Browser. Es gibt keine Rangliste, kein Konto und keine Übertragung von Ergebnissen."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://oklab-harz.de/"}, {"@type": "ListItem", "position": 2, "name": "Harz-Quiz", "item": "https://oklab-harz.de/quiz/"}]}</script>
+  <link rel="stylesheet" href="/assets/quiz.css">
+  <script defer src="/assets/quiz.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt=""><span>OK Lab <b>Harz</b></span></a>
+      <nav aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="/betriebe/">Betriebe</a></li>
+          <li><a href="/orte/">Orte</a></li>
+          <li><a href="/#projekte">Projekte</a></li>
+          <li><a href="/#mitmachen">Mitmachen</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap orte-main">
+    <nav class="krumen" aria-label="Brotkrümelnavigation"><a href="/">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Harz-Quiz</span></nav>
+<header class="qz-kopf">
+  <h1>Harz-Quiz: Kennst du deinen Landkreis?</h1>
+  <p class="lead">Wo liegt Hedersleben, wo Stiege, und zu welcher Gemeinde gehört Gernrode? Finde die 20 Gemeinden und 102 Ortsteile des Landkreises Harz auf der Karte. Zehn Fragen pro Runde, ohne Anmeldung und ohne Rangliste.</p>
+</header>
+
+<section class="qz-spiel" aria-labelledby="qz-spiel">
+  <h2 id="qz-spiel" class="qz-unsichtbar">Quiz</h2>
+  <div class="qz-modi" role="group" aria-label="Spielart wählen">
+    <button type="button" data-modus="gemeinde" aria-pressed="true"><strong>Gemeinden</strong><span>Klicke die gesuchte Gemeinde an</span></button>
+    <button type="button" data-modus="ortsteil" aria-pressed="false"><strong>Ortsteile</strong><span>Zu welcher Gemeinde gehört der Ort?</span></button>
+    <button type="button" data-modus="genau" aria-pressed="false"><strong>Punktgenau</strong><span>Tippe so nah wie möglich an den Ort</span></button>
+  </div>
+  <div class="qz-brett">
+    <div class="qz-frage" aria-live="polite">
+      <span id="qz-runde" class="qz-runde"></span>
+      <span id="qz-text" class="qz-text">Wähle eine Spielart und starte.</span>
+      <span id="qz-punkte" class="qz-punktestand"></span>
+    </div>
+    <div id="qz-karte" class="qz-karte"><noscript>Das Quiz braucht JavaScript.</noscript></div>
+    <div class="qz-leiste">
+      <p id="qz-rueck" class="qz-rueck" aria-live="polite"></p>
+      <button type="button" id="qz-weiter" class="qz-knopf">Los geht's</button>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="qz-gemeinden">
+  <h2 id="qz-gemeinden">Die 20 Gemeinden und ihre Ortsteile</h2>
+  <p>Zum Üben oder Nachschlagen: alle Gemeinden des Landkreises Harz mit ihren Ortsteilen. Jede Gemeinde hat einen eigenen <a href="/orte/">Ortssteckbrief</a>. Für Ditfurt, Groß Quenstedt, Harsleben, Hedersleben sind in OpenStreetMap keine Ortsteile eingetragen. Fehlt etwas? Ortsteile lassen sich in <a href="https://www.openstreetmap.org/">OpenStreetMap</a> ergänzen.</p>
+  <ul class="qz-liste"><li><a href="/orte/ballenstedt/">Ballenstedt</a><span class="qz-ot">Badeborn, Radisleben, Rieder</span></li><li><a href="/orte/blankenburg-harz/">Blankenburg (Harz)</a><span class="qz-ot">Blankenburg, Börnecke, Cattenstedt, Derenburg, Heimburg, Hüttenrode, Timmenrode, Wienrode</span></li><li><a href="/orte/ditfurt/">Ditfurt</a></li><li><a href="/orte/falkenstein-harz/">Falkenstein/Harz</a><span class="qz-ot">Endorf, Ermsleben, Meisdorf, Neuplatendorf, Pansfelde, Reinstedt, Wieserode</span></li><li><a href="/orte/gross-quenstedt/">Groß Quenstedt</a></li><li><a href="/orte/halberstadt/">Halberstadt</a><span class="qz-ot">Aspenstedt, Athenstedt, Emersleben, Klein Quenstedt, Langenstein, Mahndorf, Sargstedt, Schachdorf Ströbeck</span></li><li><a href="/orte/harsleben/">Harsleben</a></li><li><a href="/orte/harzgerode/">Harzgerode</a><span class="qz-ot">Dankerode, Güntersberge, Königerode, Neudorf, Schielo, Siptenfelde, Straßberg</span></li><li><a href="/orte/hedersleben/">Hedersleben</a></li><li><a href="/orte/huy/">Huy</a><span class="qz-ot">Aderstedt, Anderbeck, Badersleben, Dedeleben, Dingelstedt, Eilenstedt, Eilsdorf, Huy-Neinstedt, Pabstorf, Schlanstedt, Vogelsdorf, Westerburg</span></li><li><a href="/orte/ilsenburg-harz/">Ilsenburg (Harz)</a><span class="qz-ot">Darlingerode, Drübeck, Ilsenburg</span></li><li><a href="/orte/nordharz/">Nordharz</a><span class="qz-ot">Abbenrode, Danstedt, Heudeber, Langeln, Schmatzfeld, Stapelburg, Veckenstedt, Wasserleben</span></li><li><a href="/orte/oberharz-am-brocken/">Oberharz am Brocken</a><span class="qz-ot">Benneckenstein, Elbingerode, Elend, Hasselfelde, Königshütte, Rübeland, Sorge, Stiege, Tanne, Trautenstein</span></li><li><a href="/orte/osterwieck/">Osterwieck</a><span class="qz-ot">Berßel, Bühne, Dardesheim, Deersheim, Hessen, Lüttgenrode, Osterode, Rhoden, Rohrsheim, Schauen, Stötterlingen, Veltheim, Wülperode, Zilly</span></li><li><a href="/orte/quedlinburg/">Quedlinburg</a><span class="qz-ot">Bad Suderode, Gernrode</span></li><li><a href="/orte/schwanebeck/">Schwanebeck</a><span class="qz-ot">Nienhagen</span></li><li><a href="/orte/selke-aue/">Selke-Aue</a><span class="qz-ot">Hausneindorf, Heteborn, Wedderstedt</span></li><li><a href="/orte/thale/">Thale</a><span class="qz-ot">Allrode, Altenbrak, Friedrichsbrunn, Neinstedt, Stecklenberg, Treseburg, Warnstedt, Weddersleben, Westerhausen</span></li><li><a href="/orte/wegeleben/">Wegeleben</a><span class="qz-ot">Deesdorf, Rodersdorf</span></li><li><a href="/orte/wernigerode/">Wernigerode</a><span class="qz-ot">Benzingerode, Minsleben, Reddeber, Schierke, Silstedt</span></li></ul>
+</section>
+
+<section class="qz-text-block" aria-labelledby="qz-wissen">
+  <h2 id="qz-wissen">Gut zu wissen</h2>
+  <p>Der Landkreis Harz entstand am 1. Juli 2007 aus den Landkreisen Halberstadt, Wernigerode und Quedlinburg sowie der Stadt Falkenstein/Harz aus dem Landkreis Aschersleben-Staßfurt. Seit den Gemeindegebietsreformen von 2009 bis 2014 gibt es 20 Gemeinden: 13 Einheitsgemeinden und 7 Mitgliedsgemeinden der Verbandsgemeinde Vorharz. Viele davon sind Einheitsgemeinden aus früher selbstständigen Dörfern. Die größte ist Oberharz am Brocken mit rund 269 km², die kleinste Groß Quenstedt mit rund 16 km². Die meisten Ortsteile hat Osterwieck mit 15.</p>
+  <p>Das Quiz eignet sich auch für den Heimatkunde-Unterricht. Alle Grenzen und Orte stammen aus offenen Daten und dürfen frei genutzt werden.</p>
+</section>
+
+<section class="qz-text-block" aria-labelledby="qz-faq">
+  <h2 id="qz-faq">Häufige Fragen</h2>
+  <div class="qz-faq"><details><summary>Wie viele Gemeinden hat der Landkreis Harz?</summary><p>Der Landkreis Harz in Sachsen-Anhalt hat 20 Gemeinden. Kreisstadt ist Halberstadt.</p></details><details><summary>Welche ist die größte Gemeinde im Landkreis Harz?</summary><p>Nach Fläche ist Oberharz am Brocken mit rund 269 km² die größte Gemeinde, Groß Quenstedt mit rund 16 km² die kleinste.</p></details><details><summary>Welche Gemeinde hat die meisten Ortsteile?</summary><p>Osterwieck mit 15 Ortsteilen laut OpenStreetMap.</p></details><details><summary>Werden beim Quiz Daten gespeichert?</summary><p>Nein. Das Quiz läuft vollständig in deinem Browser. Es gibt keine Rangliste, kein Konto und keine Übertragung von Ergebnissen.</p></details></div>
+</section>
+    <p class="quelle">Gemeindegrenzen: © GeoBasis-DE / BKG (VG250), <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>. Ortsteile und Orte: Daten: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (<a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>). Ohne Gewähr.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p><strong>OK Lab Harz</strong></p>
+        <p>Inhalte unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Daten aus OpenStreetMap unter ODbL.</p>
+      </div>
+      <ul aria-label="Projekte"><li><a href="/duerre/">Dürremonitor</a></li><li><a href="/wahlen/">Wahlatlas</a></li><li><a href="/quiz/">Harz-Quiz</a></li><li><a href="/leben/">Leben im Harz</a></li><li><a href="/unfallatlas/">Unfallatlas</a></li><li><a href="/energiewende/">Energiewende</a></li></ul>
+      <ul>
+        <li><a href="/impressum.html">Impressum</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="https://github.com/ok-lab-harz/ok-lab-harz.github.io">Quellcode</a></li>
+      </ul>
+    </div>
+  </footer>
+  
+</body>
+</html>

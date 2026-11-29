@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">OK Lab Harz</title>
+  <defs>
+    <clipPath id="inner"><circle cx="100" cy="100" r="80"/></clipPath>
+  </defs>
+  <!-- offener Ring, Lücke oben rechts -->
+  <style>@media (prefers-color-scheme: dark) { .ring { stroke: #4f8fd6; } }</style>
+  <circle class="ring" cx="100" cy="100" r="90" fill="none" stroke="#0d4a8f" stroke-width="8"
+          stroke-linecap="round" stroke-dasharray="471 94" transform="rotate(-15 100 100)"/>
+  <g clip-path="url(#inner)">
+    <!-- Daten-Pixel am Himmel -->
+    <rect x="34" y="58" width="14" height="14" fill="#1d6fb8"/>
+    <rect x="48" y="44" width="12" height="12" fill="#0d4a8f"/>
+    <rect x="48" y="72" width="10" height="10" fill="#7fb2ee"/>
+    <rect x="62" y="34" width="10" height="10" fill="#1d6fb8"/>
+    <rect x="140" y="50" width="12" height="12" fill="#f2b632"/>
+    <!-- Brocken und Bergrücken -->
+    <path d="M0 130 L45 98 L70 108 L105 70 L130 88 L150 80 L200 118 L200 200 L0 200 Z" fill="#5a6575"/>
+    <path d="M105 70 L118 80 L108 84 L100 78 Z" fill="#e8ecf1"/>
+    <path d="M0 146 C40 128 80 124 120 132 C150 138 175 132 200 124 L200 200 L0 200 Z" fill="#1f6e3a"/>
+    <!-- Fluss im Tal -->
+    <path d="M0 178 C40 168 70 172 100 166 C130 160 160 166 200 156 L200 166 C160 176 130 170 100 176 C70 182 40 178 0 190 Z" fill="#1d6fb8"/>
+    <!-- Fichten -->
+    <g fill="#14532d">
+      <path d="M40 150 L50 126 L60 150 Z"/><path d="M42 140 L50 118 L58 140 Z"/>
+      <path d="M62 152 L70 132 L78 152 Z"/>
+      <path d="M128 150 L139 122 L150 150 Z"/><path d="M130 138 L139 114 L148 138 Z"/>
+      <path d="M150 146 L158 128 L166 146 Z"/>
+    </g>
+    <path d="M0 200 L0 186 C60 178 140 182 200 172 L200 200 Z" fill="#3c9a35"/>
+  </g>
+</svg>
