@@ -5,7 +5,7 @@
   --qz-hover: #d3dfcc;
   --qz-richtig: #2f8a2a;
   --qz-falsch: #c62828;
-  --qz-ziel: #0d4a8f;
+  --qz-ziel: #1f4d3a;
 }
 @media (prefers-color-scheme: dark) {
   :root {

@@ -71,7 +71,7 @@
     }).addTo(map);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
     map.attributionControl.addAttribution('Unfälle: <a href="https://unfallatlas.statistikportal.de/">Unfallatlas</a> · Grenze: © GeoBasis-DE / BKG');
-    const g = L.geoJSON(grenze, { style: { color: "#0d4a8f", weight: 2.5, fill: false, dashArray: "6 4" }, interactive: false }).addTo(map);
+    const g = L.geoJSON(grenze, { style: { color: "#1f4d3a", weight: 2.5, fill: false, dashArray: "6 4" }, interactive: false }).addTo(map);
     map.fitBounds(g.getBounds(), { padding: [10, 10] });
     map.on("focus", () => map.scrollWheelZoom.enable());
     map.on("blur", () => map.scrollWheelZoom.disable());

@@ -1,7 +1,7 @@
 /* Kleine Karten auf Betriebs- und Ortsseiten + "jetzt geöffnet"-Anzeige. Benötigt Leaflet (lokal). */
 (() => {
   "use strict";
-  const FARBE = "#0d4a8f";
+  const FARBE = "#1f4d3a";
 
   function karte(div, d) {
     const map = L.map(div, { scrollWheelZoom: false, preferCanvas: true });

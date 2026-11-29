@@ -64,7 +64,7 @@
 .ergebnisse .offen { color: var(--green); font-weight: 600; font-size: .85rem; }
 .mehr { font: inherit; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--blue); background: none; color: var(--blue); font-weight: 600; cursor: pointer; }
 input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.cluster { background: rgba(13,74,143,.88); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.cluster { background: rgba(31,77,58,.9); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
 .gemeinden li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
 /* Karten-Check */
@@ -87,7 +87,7 @@ table.daten th, table.daten td { text-align: right; padding: 7px 10px; border-bo
 table.daten th:first-child, table.daten td:first-child, table.daten tbody th { text-align: left; }
 table.daten thead th { position: sticky; top: 0; background: var(--card); font-size: .8rem; color: var(--muted); font-weight: 600; white-space: normal; vertical-align: bottom; }
 table.daten tbody th { font-weight: 500; }
-table.daten tbody tr:hover { background: rgba(13,74,143,.05); }
+table.daten tbody tr:hover { background: rgba(31,77,58,.05); }
 table.leben tbody th .zusatz { font-size: .8rem; }
 
 /* Leben: Filter */

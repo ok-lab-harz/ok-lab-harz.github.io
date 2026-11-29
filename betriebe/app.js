@@ -69,7 +69,7 @@
     }).addTo(map);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
     map.on("click focus", () => map.scrollWheelZoom.enable());
-    const g = L.geoJSON(grenze, { style: { color: "#0d4a8f", weight: 2.5, fill: false, dashArray: "6 4" }, interactive: false }).addTo(map);
+    const g = L.geoJSON(grenze, { style: { color: "#1f4d3a", weight: 2.5, fill: false, dashArray: "6 4" }, interactive: false }).addTo(map);
     map.fitBounds(g.getBounds(), { padding: [8, 8] });
     cluster = L.markerClusterGroup({
       showCoverageOnHover: false, maxClusterRadius: 45, chunkedLoading: true,
@@ -77,7 +77,7 @@
         return L.divIcon({ html: `<div class="cluster" style="width:${s}px;height:${s}px">${n}</div>`, className: "", iconSize: [s, s] }); },
     }).addTo(map);
     markers = D.liste.map((b) => {
-      const m = L.circleMarker([b.lat, b.lon], { radius: 6, color: "#fff", weight: 1.5, fillColor: "#0d4a8f", fillOpacity: 0.95 });
+      const m = L.circleMarker([b.lat, b.lon], { radius: 6, color: "#fff", weight: 1.5, fillColor: "#1f4d3a", fillOpacity: 0.95 });
       m.bindPopup(() => {
         const box = document.createElement("div");
         const a = document.createElement("a"); a.href = b.url; a.textContent = b.name; a.style.fontWeight = "700";

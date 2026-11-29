@@ -75,6 +75,7 @@ Die Seite lädt bewusst keine externen Schriften oder Skripte, nur auf Kartensei
 - Bodenfeuchte und Klima: Deutscher Wetterdienst, Nutzung nach GeoNutzV
 - Unfallatlas: Statistische Ämter des Bundes und der Länder, dl-de/by-2-0
 - Marktstammdatenregister: Bundesnetzagentur, dl-de/by-2-0
+- Schriften Fraunces und Inter: selbst gehostet unter `assets/fonts/`, [SIL Open Font License 1.1](assets/fonts/)
 
 ## Mitmachen
 
