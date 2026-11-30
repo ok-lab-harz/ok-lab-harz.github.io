@@ -20,7 +20,7 @@ Die von Hand gepflegten Seiten (`index.html`, `impressum.html`, `datenschutz.htm
 | Pfad | Inhalt |
 | --- | --- |
 | `index.html`, `css/`, `assets/` | Statische Website des Labs |
-| `impressum.html`, `datenschutz.html` | Pflichtseiten (**Platzhalter, vor Veröffentlichung ausfüllen**) |
+| `impressum.html`, `datenschutz.html` | Pflichtseiten (Kontakt vorläufig info@oklab-boerde.de, nach Registrierung von oklab-harz.de tauschen) |
 | `docs/projektideen.md` | Projektideen für den Harz |
 | `orte/`, `betriebe/`, `leben/` | Ortssteckbriefe, Betriebe-Karte mit Karten-Check, „Leben im Harz“ (erzeugt von `scripts/orte/`, siehe [orte/README.md](orte/README.md)) |
 | `wahlen/` | Wahlatlas: alle Landtags-, Bundestags- und Europawahlen seit 1990 je Gemeinde, über die Nachfolge-AGS des Statistischen Landesamts auf die heutigen 20 Gemeinden umgerechnet (erzeugt von `scripts/wahlen/build.py`, nur nach neuen Wahlen) |
@@ -59,11 +59,9 @@ Dann http://localhost:8000 aufrufen.
 
 ## Veröffentlichen (GitHub Pages)
 
-1. GitHub-Organisation (z. B. `ok-lab-harz`) und Repository `ok-lab-harz.github.io` anlegen und pushen.
-2. Unter *Settings → Pages* den Branch `main` und den Ordner `/` auswählen.
-3. Vorher alle Stellen mit `TODO` bzw. `[Platzhalter]` ausfüllen: Impressum, Datenschutz, Kontakt.
-4. Heißen Organisation oder Repository anders, `REPO` in `scripts/region.py` sowie die GitHub-Links in den statischen Seiten anpassen.
-5. Die Basis-URL ist bereits `https://oklab-harz.de` (Wunsch-Domain, noch nicht registriert). Nach der Registrierung eine Datei `CNAME` mit `oklab-harz.de` anlegen und die Domain in *Settings → Pages* eintragen. Bis dahin zeigen Canonical-Links und Sitemap auf die noch nicht erreichbare Domain.
+1. Organisation `ok-lab-harz` und Repository `ok-lab-harz.github.io` sind angelegt, Pages läuft von `main`.
+2. Heißen Organisation oder Repository anders, `REPO` in `scripts/region.py` sowie die GitHub-Links in den statischen Seiten anpassen.
+3. Die Basis-URL ist bereits `https://oklab-harz.de` (Wunsch-Domain, noch nicht registriert). Nach der Registrierung eine Datei `CNAME` mit `oklab-harz.de` anlegen und die Domain in *Settings → Pages* eintragen. Bis dahin zeigen Canonical-Links und Sitemap auf die noch nicht erreichbare Domain.
 
 Die Seite lädt bewusst keine externen Schriften oder Skripte, nur auf Kartenseiten die Kacheln von OpenStreetMap.
 

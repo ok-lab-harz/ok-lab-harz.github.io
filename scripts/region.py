@@ -37,7 +37,7 @@ SUCH_BEISPIEL = "z. B. Eier, Halberstadt"
 MARKE = "OK Lab Harz"
 MARKE_HTML = "OK Lab <b>Harz</b>"
 BASIS_URL = "https://oklab-harz.de"                   # Wunsch-Domain, noch nicht registriert; CNAME erst danach anlegen
-REPO = "ok-lab-harz/ok-lab-harz.github.io"            # TODO: GitHub-Organisation und Repository
+REPO = "ok-lab-harz/ok-lab-harz.github.io"            # GitHub-Organisation und Repository
 UA = "ok-lab-harz"                                    # Präfix für den User-Agent bei Datenabrufen
 
 # Module, die es in diesem Lab (noch) nicht gibt: keine Links, keine Sitemap-Einträge, keine Seiten
