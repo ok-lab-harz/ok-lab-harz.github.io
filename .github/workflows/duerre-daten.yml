@@ -1,4 +1,4 @@
-name: Dürremonitor und Klima am Brocken aktualisieren
+name: Dürremonitor, Klima am Brocken und Wasser aktualisieren
 
 on:
   schedule:
@@ -29,15 +29,18 @@ jobs:
       - name: Klima am Brocken aktualisieren
         run: python scripts/brocken/build.py
 
+      - name: Talsperren und Wasser aktualisieren
+        run: python scripts/wasser/build.py
+
       - name: Änderungen committen
         run: |
-          if git diff --quiet -- duerre brocken; then
+          if git diff --quiet -- duerre brocken wasser; then
             echo "Keine Änderungen."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add duerre brocken
-          git commit -m "Dürremonitor und Brocken aktualisieren ($(date -u +%Y-%m-%d))"
+          git add duerre brocken wasser
+          git commit -m "Dürremonitor, Brocken und Wasser aktualisieren ($(date -u +%Y-%m-%d))"
           git pull --rebase
           git push

@@ -15,6 +15,7 @@ Status-Legende: 💡 Idee · 🔨 In Arbeit · ✅ Läuft
 | Dürremonitor Harz | `duerre/` | DWD (GeoNutzV) | täglich |
 | Klima am Brocken | `brocken/` | DWD (GeoNutzV) | täglich |
 | Feuerwehren im Harz | `feuerwehr/` | OpenStreetMap (ODbL) | wöchentlich |
+| Talsperren und Wasser | `wasser/` | DWD, Wikidata (CC0), OSM | täglich |
 | Harz-Quiz | `quiz/` | VG250, OpenStreetMap | wöchentlich |
 | Unfallatlas Harz | `unfallatlas/` | Unfallatlas der Statistischen Ämter (dl-de/by-2-0) | jährlich im August |
 | Energiewende-Monitor Harz | `energiewende/` | Marktstammdatenregister (dl-de/by-2-0) | monatlich |
@@ -31,7 +32,7 @@ Der Code dafür liegt im Repository des OK Lab Börde. Die Module sind in `scrip
 ## Harz-eigene Ideen 💡
 
 - **Waldzustand und Borkenkäfer im Oberharz:** Waldzustandsbericht Sachsen-Anhalt, Copernicus/Sentinel-2. Datenquelle und Lizenz prüfen.
-- **Talsperren und Pegel:** Füllstände von Rappbode und anderen Talsperren, Pegel an Bode, Selke und Holtemme (Talsperrenbetrieb, LHW, PEGELONLINE).
+- **Füllstände und Pegel live:** Talsperrenbetrieb Sachsen-Anhalt und LHW (Hochwasservorhersagezentrale) um offene Lizenz bzw. Schnittstelle bitten; bisher nur verlinkt auf `/wasser/`.
 - **Tourismus in Zahlen:** Gäste und Übernachtungen je Gemeinde (Statistisches Landesamt). Neutral darstellen, ohne einzelne Betriebe hervorzuheben.
 - **Welterbe und Harzer Schmalspurbahn:** Fahrplan-Erreichbarkeit (GTFS/DELFI) für Bus, Bahn und HSB.
 - **Netzabdeckung, Ratsinfo, Sensor-Projekt:** wie im OK Lab Börde.

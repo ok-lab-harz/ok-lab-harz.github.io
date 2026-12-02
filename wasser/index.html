@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talsperren und Wasser im Harz: Rappbode, Bode, Niederschlag</title>
+  <meta name="description" content="Talsperren im Landkreis Harz von der Rappbodetalsperre bis Wendefurth, Flüsse, historische Bergbauteiche und wie viel Niederschlag zuletzt auf dem Brocken fiel.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://oklab-harz.de/wasser/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OK Lab Harz">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Talsperren und Wasser im Harz: Rappbode, Bode, Niederschlag">
+  <meta property="og:description" content="Talsperren im Landkreis Harz von der Rappbodetalsperre bis Wendefurth, Flüsse, historische Bergbauteiche und wie viel Niederschlag zuletzt auf dem Brocken fiel.">
+  <meta property="og:url" content="https://oklab-harz.de/wasser/">
+  <meta property="og:image" content="https://oklab-harz.de/assets/og-bild.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo und Schriftzug OK Lab Harz">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/assets/orte.css">
+  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/assets/vendor/markercluster/MarkerCluster.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Niederschlag auf dem Brocken und Talsperren im Landkreis Harz", "description": "Monatlicher Niederschlag an der DWD-Station Brocken im Vergleich zu 1991–2020 und Steckbriefe der Talsperren im Landkreis Harz.", "url": "https://oklab-harz.de/wasser/", "inLanguage": "de", "isAccessibleForFree": true, "dateModified": "2026-11-30", "creator": {"@type": "Organization", "name": "OK Lab Harz", "url": "https://oklab-harz.de/"}, "isBasedOn": ["https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/", "https://www.wikidata.org/"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oklab-harz.de/wasser/data.json"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie voll sind die Talsperren im Harz gerade?", "acceptedAnswer": {"@type": "Answer", "text": "Die aktuellen Wasserstände veröffentlicht der Talsperrenbetrieb Sachsen-Anhalt auf seiner Website. Diese Seite übernimmt sie nicht, weil sie nicht unter einer offenen Lizenz stehen. Einen Hinweis gibt der Niederschlag: Auf dem Brocken fielen von Dezember 2025 bis November 2026 1.099 mm, das sind 61 % der üblichen Menge."}}, {"@type": "Question", "name": "Woher kommt das Trinkwasser aus dem Harz?", "acceptedAnswer": {"@type": "Answer", "text": "Vor allem aus der Rappbodetalsperre. Von dort fließt es zu einem Wasserwerk am Harzrand und weiter über Fernleitungen in große Teile Sachsen-Anhalts. Kleinere Talsperren wie die Zillierbachtalsperre versorgen einzelne Städte."}}, {"@type": "Question", "name": "Warum braucht der Harz so viele Talsperren?", "acceptedAnswer": {"@type": "Answer", "text": "Der Harz ist das erste hohe Gebirge, auf das feuchte Luft von der Nordsee trifft. Es regnet und schneit viel, und das Wasser fließt durch steile, enge Täler schnell ab. Früher führte das immer wieder zu Hochwasser im Vorland. Die Talsperren halten das Wasser zurück, geben es gleichmäßig ab und speichern es für trockene Zeiten."}}, {"@type": "Question", "name": "Was ist das hydrologische Jahr?", "acceptedAnswer": {"@type": "Answer", "text": "Wasserwirtschaftler rechnen nicht von Januar bis Dezember, sondern vom 1. November bis zum 31. Oktober. Dann gehören der Winter, in dem sich Böden und Speicher füllen, und der Sommer, in dem sie sich leeren, zum selben Jahr."}}, {"@type": "Question", "name": "Kann ich in den Talsperren baden?", "acceptedAnswer": {"@type": "Answer", "text": "In Trinkwassertalsperren wie der Rappbodetalsperre ist Baden verboten, damit das Wasser sauber bleibt. Wo es erlaubt ist, steht es vor Ort ausgeschildert."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://oklab-harz.de/"}, {"@type": "ListItem", "position": 2, "name": "Talsperren und Wasser", "item": "https://oklab-harz.de/wasser/"}]}</script>
+  <link rel="stylesheet" href="/assets/duerre.css">
+  <link rel="stylesheet" href="/assets/wasser.css">
+  <script defer src="/assets/wasser.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt=""><span>OK Lab <b>Harz</b></span></a>
+      <nav aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="/betriebe/">Betriebe</a></li>
+          <li><a href="/orte/">Orte</a></li>
+          <li><a href="/#projekte">Projekte</a></li>
+          <li><a href="/#mitmachen">Mitmachen</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap orte-main">
+    <nav class="krumen" aria-label="Brotkrümelnavigation"><a href="/">Start</a> <span aria-hidden="true">›</span> <span aria-current="page">Talsperren und Wasser</span></nav>
+<header class="dm-kopf">
+  <h1>Talsperren und Wasser im Harz</h1>
+  <p class="lead">Der Harz ist der Wasserspeicher Sachsen-Anhalts. Auf dem Brocken fällt viermal so viel Niederschlag wie im Harzvorland, Talsperren fangen ihn auf und machen daraus Trinkwasser, Strom und Schutz vor Hochwasser. Hier steht, welche Talsperren es gibt, wie viel Wasser zuletzt nachkam und wie Bergbau und Flüsse die Region geprägt haben.</p>
+</header>
+
+<aside class="ws-hinweis" aria-label="Hinweis zu den Daten">
+  <p><strong>Diese Seite ist lückenhaft, und das mit Absicht.</strong> Die aktuellen Füllstände der Talsperren und die Wasserstände an den Pegeln werden zwar veröffentlicht, stehen aber nicht unter einer offenen Lizenz. Wir dürfen sie deshalb nicht übernehmen und verlinken sie nur. Gezeigt wird, was frei verwendet werden darf: Niederschlag vom Deutschen Wetterdienst, Zahlen aus Wikidata und die Karte von OpenStreetMap.</p>
+</aside>
+
+<section aria-labelledby="ws-jetzt">
+  <h2 id="ws-jetzt">Wie viel Wasser kam zuletzt nach?</h2>
+  <p>Die Talsperren füllen sich vor allem aus dem Niederschlag im Hochharz. Die DWD-Station auf dem Brocken misst ihn seit 1896. Von Dezember 2025 bis November 2026 fielen dort <strong>1.099 mm</strong>, deutlich weniger als üblich (61 % des Mittels 1991–2020). Besonders trocken waren März 2026 und Dezember 2025, besonders nass Mai 2026.</p>
+  <div class="kacheln">
+    <div class="kachel"><span class="zahl">1.099 mm</span><span>Niederschlag in 12 Monaten, üblich 1.802 mm</span></div>
+    <div class="kachel"><span class="zahl">66 %</span><span>der üblichen Menge seit 1. November 2026 (108 mm)</span></div>
+    <div class="kachel"><span class="zahl">rund 109 Mio. m³</span><span>Stauraum der Rappbodetalsperre</span></div>
+    <div class="kachel"><span class="zahl">106 m</span><span>höchste Staumauer Deutschlands</span></div>
+  </div>
+  <figure class="dm-figur">
+    <div class="dm-chart" id="ws-chart"></div>
+    <figcaption>Niederschlag je Monat auf dem Brocken in mm. Balken: gemessene Menge, Strich: Mittel 1991–2020 für diesen Monat. Daten: Deutscher Wetterdienst, Stand 30. November 2026.</figcaption>
+  </figure>
+  <details class="ws-tabelle"><summary>Werte als Tabelle</summary>
+  <div class="dm-tabelle-wrap"><table class="dm-tabelle ws-tab"><thead><tr><th scope="col">Monat</th><th scope="col">gemessen</th><th scope="col">üblich</th><th scope="col">Anteil</th></tr></thead><tbody><tr><th scope="row">Dezember 2025</th><td>85 mm</td><td>204 mm</td><td>42 %</td></tr><tr><th scope="row">Januar 2026</th><td>88 mm</td><td>203 mm</td><td>43 %</td></tr><tr><th scope="row">Februar 2026</th><td>105 mm</td><td>146 mm</td><td>72 %</td></tr><tr><th scope="row">März 2026</th><td>58 mm</td><td>148 mm</td><td>39 %</td></tr><tr><th scope="row">April 2026</th><td>67 mm</td><td>87 mm</td><td>77 %</td></tr><tr><th scope="row">Mai 2026</th><td>127 mm</td><td>120 mm</td><td>105 %</td></tr><tr><th scope="row">Juni 2026</th><td>102 mm</td><td>117 mm</td><td>87 %</td></tr><tr><th scope="row">Juli 2026</th><td>95 mm</td><td>159 mm</td><td>60 %</td></tr><tr><th scope="row">August 2026</th><td>68 mm</td><td>131 mm</td><td>52 %</td></tr><tr><th scope="row">September 2026</th><td>72 mm</td><td>153 mm</td><td>47 %</td></tr><tr><th scope="row">Oktober 2026</th><td>125 mm</td><td>171 mm</td><td>73 %</td></tr><tr><th scope="row">November 2026</th><td>108 mm</td><td>163 mm</td><td>66 %</td></tr></tbody></table></div>
+  </details>
+  <p class="klein">Aktuelle Füllstände: <a href="https://www.talsperrenbetrieb-lsa.de/wasserstaende-talsperren/">Wasserstände beim Talsperrenbetrieb Sachsen-Anhalt</a> · Pegel an Bode, Selke und Holtemme: <a href="https://hochwasservorhersage.sachsen-anhalt.de/messwerte/wasserstand">Hochwasservorhersagezentrale</a>. Beide Angebote stehen nicht unter einer offenen Lizenz, darum zeigen wir die Werte hier nicht selbst.</p>
+</section>
+
+<section aria-labelledby="ws-karte">
+  <h2 id="ws-karte">Talsperren und historische Teiche</h2>
+  <div class="ok-karte" style="height:min(55vh,460px)" role="region" aria-label="Karte der Talsperren und Teiche"></div>
+  <script type="application/json" class="ok-karte-daten">{"punkte":[[51.7399,10.8933,"Rappbodetalsperre","#rappbode"],[51.7061,10.8303,"Vorsperren Hassel und Rappbode","#vorsperren"],[51.7386,10.7933,"Talsperre Königshütte","#koenigshuette"],[51.7456,10.7364,"Mandelholztalsperre","#mandelholz"],[51.7422,10.9188,"Talsperre Wendefurth","#wendefurth"],[51.7892,10.7767,"Zillierbachtalsperre","#zillierbach"],[51.841,10.5791,"Eckertalsperre","#ecker"],[51.5994,11.0233,"Frankenteich","#teiche"],[51.6066,11.1266,"Kunstteich Neudorf","#teiche"],[51.6056,11.0243,"Kiliansteiche","#teiche"],[51.6141,11.0911,"Birnbaumteich","#teiche"],[51.7064,11.2372,"Kunstteich Ballenstedt","#teiche"]]}</script>
+  <p class="klein">Ein Klick auf einen Punkt führt zum Steckbrief. Kartengrundlage © OpenStreetMap-Mitwirkende.</p>
+</section>
+
+<section aria-labelledby="ws-bode">
+  <h2 id="ws-bode">Die Talsperren im Landkreis</h2>
+  <p>Die großen Talsperren liegen an der Bode und ihren Quellflüssen und arbeiten als Verbund, das Bodesystem: Oben halten Hochwasserbecken und Vorsperren Wasser und Schlamm zurück, in der Mitte speichert die Rappbodetalsperre, unten gleicht Wendefurth aus, bevor die Bode durch das Bodetal ins Vorland fließt. Dazu kommt die kleine Zillierbachtalsperre für Wernigerode.</p>
+  <div class="ws-sperren"><article class="ws-sperre" id="rappbode"><h3>Rappbodetalsperre</h3><p class="klein">Rappbode</p><div class="tags"><span class="tag">Trinkwasser</span> <span class="tag">Hochwasserschutz</span> <span class="tag">Strom</span></div><p>Das Herz des Bodesystems und die größte Talsperre im Harz. Ihre Staumauer ist mit 106 m die höchste Deutschlands. Aus dem See kommt das Trinkwasser für einen großen Teil Sachsen-Anhalts, und bei Schneeschmelze oder Dauerregen hält sie Hochwasser vom Bodetal und vom Harzvorland fern.</p><dl><dt>Stauraum</dt><dd>rund 109 Mio. m³</dd><dt>Seefläche</dt><dd>3,9 km²</dd><dt>Stauziel</dt><dd>414 m ü. NHN</dd><dt>Bau</dt><dd>1952 bis 1959</dd></dl><p class="klein"><a href="https://www.wikidata.org/wiki/Q314596">Daten in Wikidata</a> · <a href="https://www.openstreetmap.org/#map=14/51.7399/10.8933">Karte</a></p></article><article class="ws-sperre" id="vorsperren"><h3>Vorsperren Hassel und Rappbode</h3><p class="klein">Hassel und Rappbode</p><div class="tags"><span class="tag">Wasserqualität</span></div><p>Zwei kleine Becken oberhalb des Hauptsees. Hier setzen sich Schwebstoffe und Nährstoffe ab, bevor das Wasser in die Rappbodetalsperre fließt. Das hält das Trinkwasser sauber.</p><dl><dt>Stauziel Hassel</dt><dd>383 m ü. NHN</dd></dl><p class="klein"><a href="https://www.wikidata.org/wiki/Q879343">Daten in Wikidata</a> · <a href="https://www.openstreetmap.org/#map=14/51.7061/10.8303">Karte</a></p></article><article class="ws-sperre" id="koenigshuette"><h3>Talsperre Königshütte</h3><p class="klein">Bode (Kalte und Warme Bode)</p><div class="tags"><span class="tag">Überleitung</span> <span class="tag">Hochwasserschutz</span></div><p>Bei Königshütte fließen Kalte und Warme Bode zusammen. Die Sperre staut die Bode auf und leitet einen Teil des Wassers durch einen Stollen in die Rappbodetalsperre. So kann der große Speicher auch aus dem Einzugsgebiet der Bode gefüllt werden.</p><dl><dt>Stauziel</dt><dd>rund 425 m ü. NHN</dd></dl><p class="klein"><a href="https://www.wikidata.org/wiki/Q882286">Daten in Wikidata</a> · <a href="https://www.openstreetmap.org/#map=14/51.7386/10.7933">Karte</a></p></article><article class="ws-sperre" id="mandelholz"><h3>Mandelholztalsperre</h3><p class="klein">Kalte Bode</p><div class="tags"><span class="tag">Hochwasserschutz</span></div><p>Ein Hochwasserschutzbecken an der Kalten Bode zwischen Elend und Königshütte. Es fängt Wasser aus dem Brockengebiet ab, das bei Starkregen schnell zu Tal schießt.</p><dl><dt>Stauziel</dt><dd>511 m ü. NHN</dd></dl><p class="klein"><a href="https://www.wikidata.org/wiki/Q882544">Daten in Wikidata</a> · <a href="https://www.openstreetmap.org/#map=14/51.7456/10.7364">Karte</a></p></article><article class="ws-sperre" id="wendefurth"><h3>Talsperre Wendefurth</h3><p class="klein">Bode</p><div class="tags"><span class="tag">Hochwasserschutz</span> <span class="tag">Pumpspeicher</span></div><p>Unterhalb der Rappbodetalsperre. Sie dämpft Hochwasser, bevor die Bode in das enge Bodetal bei Thale fließt, und dient als Unterbecken eines Pumpspeicherwerks: Nachts wird Wasser nach oben gepumpt, bei hohem Strombedarf fließt es durch Turbinen zurück.</p><dl><dt>Stauziel</dt><dd>rund 356 m ü. NHN</dd></dl><p class="klein"><a href="https://www.wikidata.org/wiki/Q884720">Daten in Wikidata</a> · <a href="https://www.openstreetmap.org/#map=14/51.7422/10.9188">Karte</a></p></article><article class="ws-sperre" id="zillierbach"><h3>Zillierbachtalsperre</h3><p class="klein">Zillierbach</p><div class="tags"><span class="tag">Trinkwasser</span></div><p>Eine kleine Trinkwassertalsperre im Wald südlich von Wernigerode, die die Stadt mit Wasser versorgt.</p><dl><dt>Stauziel</dt><dd>rund 473 m ü. NHN</dd></dl><p class="klein"><a href="https://www.wikidata.org/wiki/Q896824">Daten in Wikidata</a> · <a href="https://www.openstreetmap.org/#map=14/51.7892/10.7767">Karte</a></p></article></div>
+  <article class="ws-sperre ws-nachbar" id="ecker"><h3>Eckertalsperre <span class="klein">Nachbar in Niedersachsen</span></h3><p>Knapp hinter der Kreisgrenze in Niedersachsen. Ihre Staumauer ist 57,5 m hoch, in Betrieb ist sie seit 1943. Bis 1990 verlief die innerdeutsche Grenze entlang der Ecker mitten durch den See. Stauraum rund 13 Mio. m³.</p><p class="klein"><a href="https://www.wikidata.org/wiki/Q277889">Daten in Wikidata</a></p></article>
+</section>
+
+<section class="dm-text" aria-labelledby="ws-fluesse">
+  <h2 id="ws-fluesse">Flüsse vom Brocken ins Vorland</h2>
+  <p>Fast alle Flüsse im Landkreis entspringen im Hochharz und fließen nach Norden und Osten ins Vorland. Weil der Harz steil ansteigt, haben sie im Gebirge viel Gefälle: Bei Starkregen oder Schneeschmelze steigen sie schnell an.</p>
+  <ul>
+    <li><strong>Bode:</strong> Der wichtigste Fluss. Kalte und Warme Bode entspringen am Brocken und vereinigen sich bei Königshütte. Hinter den Talsperren zwängt sich die Bode bei Thale durch das tief eingeschnittene Bodetal und fließt dann durch das Vorland bis zur Saale bei Nienburg.</li>
+    <li><strong>Holtemme:</strong> Kommt vom Brocken, fließt durch Wernigerode und Halberstadt und mündet in die Bode.</li>
+    <li><strong>Selke:</strong> Entspringt im Unterharz, fließt durch das Selketal an Alexisbad und Mägdesprung vorbei und mündet bei Hedersleben in die Bode. Für sie gibt es keine große Talsperre, nur Hochwasserschutzbecken.</li>
+    <li><strong>Ilse und Ecker:</strong> Fließen im Nordwesten nach Norden zur Oker. Die Ilse gab Ilsenburg den Namen.</li>
+  </ul>
+  <p>Wie die Bodenfeuchte im Vorland gerade aussieht, zeigt der <a href="/duerre/">Dürremonitor</a>. Wie sich Niederschlag, Schnee und Temperatur auf dem Gipfel seit 1896 verändert haben, steht bei <a href="/brocken/">Klima am Brocken</a>.</p>
+</section>
+
+<section class="dm-text" aria-labelledby="teiche">
+  <h2 id="teiche">Teiche und Gräben aus der Bergbauzeit</h2>
+  <p>Lange vor den Talsperren stauten Bergleute im Unterharz Bäche auf. Um Straßberg, Neudorf und Harzgerode wurde jahrhundertelang Silber, Blei und Flussspat abgebaut. Wasserräder trieben Pumpen und Förderanlagen an, und dafür brauchte man das ganze Jahr über Wasser. So entstand ein Netz aus Teichen, Gräben und Stollen, das Unterharzer Teich- und Grabensystem. Viele Teiche gibt es noch heute, einige sind beliebte Badeseen.</p>
+  <ul class="eintraege"><li><a href="https://www.wikidata.org/wiki/Q1444771">Frankenteich</a> · angelegt 1724</li><li><a href="https://www.wikidata.org/wiki/Q1792656">Kunstteich Neudorf</a> · angelegt 1764</li><li><a href="https://www.wikidata.org/wiki/Q1741298">Kiliansteiche</a></li><li><a href="https://www.wikidata.org/wiki/Q865783">Birnbaumteich</a></li><li><a href="https://www.wikidata.org/wiki/Q1792655">Kunstteich Ballenstedt</a> · angelegt 1749</li></ul>
+  <p class="klein">Jahreszahlen laut Wikidata.</p>
+</section>
+
+<section class="dm-text" aria-labelledby="ws-wandel">
+  <h2 id="ws-wandel">Wasser im Klimawandel</h2>
+  <p>Für die Talsperren zählt vor allem der Winter: Dann regnet und schneit es viel, die Verdunstung ist gering, und die Speicher füllen sich für den Sommer. Fällt mehr Niederschlag als Regen statt als Schnee, fließt er schneller ab. Trockene Jahre wie 2018 bis 2020 haben gezeigt, dass auch große Speicher deutlich sinken können. Gleichzeitig bringen Starkregen in kurzer Zeit sehr viel Wasser. Talsperren müssen deshalb beides können: Wasser für trockene Zeiten halten und genug Platz für Hochwasser freihalten.</p>
+</section>
+
+<section class="dm-text" aria-labelledby="ws-faq">
+  <h2 id="ws-faq">Häufige Fragen</h2>
+  <div class="dm-faq"><details><summary>Wie voll sind die Talsperren im Harz gerade?</summary><p>Die aktuellen Wasserstände veröffentlicht der Talsperrenbetrieb Sachsen-Anhalt auf seiner Website. Diese Seite übernimmt sie nicht, weil sie nicht unter einer offenen Lizenz stehen. Einen Hinweis gibt der Niederschlag: Auf dem Brocken fielen von Dezember 2025 bis November 2026 1.099 mm, das sind 61 % der üblichen Menge.</p></details><details><summary>Woher kommt das Trinkwasser aus dem Harz?</summary><p>Vor allem aus der Rappbodetalsperre. Von dort fließt es zu einem Wasserwerk am Harzrand und weiter über Fernleitungen in große Teile Sachsen-Anhalts. Kleinere Talsperren wie die Zillierbachtalsperre versorgen einzelne Städte.</p></details><details><summary>Warum braucht der Harz so viele Talsperren?</summary><p>Der Harz ist das erste hohe Gebirge, auf das feuchte Luft von der Nordsee trifft. Es regnet und schneit viel, und das Wasser fließt durch steile, enge Täler schnell ab. Früher führte das immer wieder zu Hochwasser im Vorland. Die Talsperren halten das Wasser zurück, geben es gleichmäßig ab und speichern es für trockene Zeiten.</p></details><details><summary>Was ist das hydrologische Jahr?</summary><p>Wasserwirtschaftler rechnen nicht von Januar bis Dezember, sondern vom 1. November bis zum 31. Oktober. Dann gehören der Winter, in dem sich Böden und Speicher füllen, und der Sommer, in dem sie sich leeren, zum selben Jahr.</p></details><details><summary>Kann ich in den Talsperren baden?</summary><p>In Trinkwassertalsperren wie der Rappbodetalsperre ist Baden verboten, damit das Wasser sauber bleibt. Wo es erlaubt ist, steht es vor Ort ausgeschildert.</p></details></div>
+</section>
+
+<section class="dm-text" aria-labelledby="ws-daten">
+  <h2 id="ws-daten">Über die Daten</h2>
+  <p>Niederschlag: Klima-Tageswerte der DWD-Station Brocken (ID 722), täglich aktualisiert. Ein Monat zählt nur, wenn höchstens zwei Tageswerte fehlen. Zahlen zu den Talsperren stammen aus Wikidata (gemeinfrei, CC0) und sind bei jeder Anlage verlinkt; die Höhe der Staumauer der Rappbodetalsperre und die Bauzeit sind allgemein bekannte Angaben. Die Beschreibungen sind eigene Zusammenfassungen.</p>
+  <p>Aktuelle Füllstände und Pegelwerte gibt es bisher nicht als offene Daten. Wir würden sie gern zeigen und freuen uns über offene Schnittstellen von Talsperrenbetrieb und Landesbetrieb für Hochwasserschutz.</p>
+  <p>Alle Niederschlagswerte gibt es als <a href="/wasser/data.json">JSON-Datei</a>.</p>
+</section>
+    <p class="quelle">Daten: <a href="https://opendata.dwd.de/climate_environment/CDC/">Deutscher Wetterdienst</a> (Niederschlag, verändert), <a href="https://www.wikidata.org/">Wikidata</a> (CC0), Karte © OpenStreetMap-Mitwirkende. Ohne Gewähr.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p><strong>OK Lab Harz</strong></p>
+        <p>Inhalte unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Daten aus OpenStreetMap unter ODbL.</p>
+      </div>
+      <ul aria-label="Projekte"><li><a href="/feuerwehr/">Feuerwehren</a></li><li><a href="/duerre/">Dürremonitor</a></li><li><a href="/brocken/">Klima am Brocken</a></li><li><a href="/wasser/">Talsperren und Wasser</a></li><li><a href="/wahlen/">Wahlatlas</a></li><li><a href="/quiz/">Harz-Quiz</a></li><li><a href="/leben/">Leben im Harz</a></li><li><a href="/unfallatlas/">Unfallatlas</a></li><li><a href="/energiewende/">Energiewende</a></li></ul>
+      <ul>
+        <li><a href="/impressum.html">Impressum</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="https://github.com/ok-lab-harz/ok-lab-harz.github.io">Quellcode</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/assets/vendor/leaflet/leaflet.js"></script>
+  <script src="/assets/vendor/markercluster/leaflet.markercluster.js"></script>
+  <script src="/assets/orte-karte.js"></script>
+</body>
+</html>

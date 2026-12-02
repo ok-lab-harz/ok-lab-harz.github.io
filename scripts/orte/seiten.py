@@ -21,7 +21,7 @@ def e(text) -> str:
 
 MARKE = f" | {R.MARKE}"
 FUSS_PROJEKTE = [(t, u) for t, u in [
-    ("Veranstaltungen", "/veranstaltungen/"), ("Feuerwehren", "/feuerwehr/"), ("Dürremonitor", "/duerre/"), ("Klima am Brocken", "/brocken/"),
+    ("Veranstaltungen", "/veranstaltungen/"), ("Feuerwehren", "/feuerwehr/"), ("Dürremonitor", "/duerre/"), ("Klima am Brocken", "/brocken/"), ("Talsperren und Wasser", "/wasser/"),
     ("Wahlatlas", "/wahlen/"), (f"{R.REGION}-Quiz", "/quiz/"), (f"Leben {R.IN_REGION}", "/leben/"),
     ("Hofläden", "/regional/"), ("Zeitschichten", "/zeitschichten/"), ("Unfallatlas", "/unfallatlas/"),
     ("Energiewende", "/energiewende/"), ("Ratskarte", "/ratskarte/")] if R.MODULE.get(u.strip("/"), True)]
