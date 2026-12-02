@@ -43,7 +43,7 @@ UA = "ok-lab-harz"                                    # Präfix für den User-Ag
 # Module, die es in diesem Lab (noch) nicht gibt: keine Links, keine Sitemap-Einträge, keine Seiten
 MODULE = {
     "veranstaltungen": False,
-    "feuerwehr": False,
+    "feuerwehr": True,
     "regional": False,
     "zeitschichten": False,
     "ratskarte": False,

@@ -14,6 +14,7 @@ Status-Legende: 💡 Idee · 🔨 In Arbeit · ✅ Läuft
 | Wahlatlas Harz | `wahlen/` | Statistisches Landesamt Sachsen-Anhalt | nach jeder Wahl |
 | Dürremonitor Harz | `duerre/` | DWD (GeoNutzV) | täglich |
 | Klima am Brocken | `brocken/` | DWD (GeoNutzV) | täglich |
+| Feuerwehren im Harz | `feuerwehr/` | OpenStreetMap (ODbL) | wöchentlich |
 | Harz-Quiz | `quiz/` | VG250, OpenStreetMap | wöchentlich |
 | Unfallatlas Harz | `unfallatlas/` | Unfallatlas der Statistischen Ämter (dl-de/by-2-0) | jährlich im August |
 | Energiewende-Monitor Harz | `energiewende/` | Marktstammdatenregister (dl-de/by-2-0) | monatlich |
@@ -23,7 +24,6 @@ Status-Legende: 💡 Idee · 🔨 In Arbeit · ✅ Läuft
 Der Code dafür liegt im Repository des OK Lab Börde. Die Module sind in `scripts/region.py` unter `MODULE` abgeschaltet.
 
 - **Veranstaltungen:** Quellen (Kalender von Landkreis, Städten und Gemeinden, Harzer Tourismusverband) müssen neu gesucht werden.
-- **Feuerwehren:** Code ist vorhanden (`scripts/orte/feuerwehr.py`), Texte und Karten-Check prüfen, dann `MODULE["feuerwehr"]` einschalten.
 - **Regional einkaufen (Hofläden):** Code ist vorhanden (`scripts/orte/regional.py`), Saisonkalender für Harz und Harzvorland anpassen.
 - **Zeitschichten:** Ereignisse müssen von Hand mit Quelle gesammelt werden (Welterbe Quedlinburg, Bergbau im Unterharz, Grenze am Brocken …).
 - **Ratskarte:** Ratsinformationssysteme der Städte im Harz prüfen (OParl?).

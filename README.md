@@ -23,6 +23,7 @@ Die von Hand gepflegten Seiten (`index.html`, `impressum.html`, `datenschutz.htm
 | `impressum.html`, `datenschutz.html` | Pflichtseiten |
 | `docs/projektideen.md` | Projektideen für den Harz |
 | `orte/`, `betriebe/`, `leben/` | Ortssteckbriefe, Betriebe-Karte mit Karten-Check, „Leben im Harz“ (erzeugt von `scripts/orte/`, siehe [orte/README.md](orte/README.md)) |
+| `feuerwehr/` | Feuerwehren: alle Feuerwehrhäuser aus OpenStreetMap je Gemeinde, mit Karten-Check (erzeugt von `scripts/orte/build.py`) |
 | `wahlen/` | Wahlatlas: alle Landtags-, Bundestags- und Europawahlen seit 1990 je Gemeinde, über die Nachfolge-AGS des Statistischen Landesamts auf die heutigen 20 Gemeinden umgerechnet (erzeugt von `scripts/wahlen/build.py`, nur nach neuen Wahlen) |
 | `duerre/` | Dürremonitor: tägliche Bodenfeuchte des DWD für Quedlinburg, Huy-Pabstorf, Wernigerode und Harzgerode (erzeugt von `scripts/duerre/build.py`) |
 | `brocken/` | Klima am Brocken: DWD-Reihe seit 1896 im Vergleich mit Quedlinburg (erzeugt von `scripts/brocken/build.py`) |
@@ -34,7 +35,7 @@ Die von Hand gepflegten Seiten (`index.html`, `impressum.html`, `datenschutz.htm
 | `.github/workflows/` | Automatische Aktualisierung: Dürre und Brocken täglich, Orte und Quiz wöchentlich, Energiewende monatlich, Unfallatlas jährlich |
 | `logo/` | Logo als SVG |
 
-Noch nicht eingeschaltet (`MODULE` in `scripts/region.py`): Veranstaltungen, Feuerwehren, Hofläden, Zeitschichten, Ratskarte.
+Noch nicht eingeschaltet (`MODULE` in `scripts/region.py`): Veranstaltungen, Hofläden, Zeitschichten, Ratskarte.
 
 ## Daten neu erzeugen
 

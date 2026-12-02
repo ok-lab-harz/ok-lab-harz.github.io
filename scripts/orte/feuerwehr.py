@@ -12,11 +12,14 @@ from pathlib import Path
 
 from seiten import R, e, seite
 
-KM_LON = 111.2 * math.cos(math.radians(52.2))
+
+def km(a: dict, b: dict) -> float:
+    """Abstand zweier Punkte in km (für kurze Strecken genau genug)."""
+    return math.hypot((a["lat"] - b["lat"]) * 111.2, (a["lon"] - b["lon"]) * 111.2 * math.cos(math.radians(a["lat"])))
 
 
 def kurzname(name: str) -> str:
-    """„Freiwillige Feuerwehr Hohe Börde Ortsfeuerwehr Bebertal“ -> „Ortsfeuerwehr Bebertal“."""
+    """„Freiwillige Feuerwehr Oberharz am Brocken Ortsfeuerwehr Elend“ -> „Ortsfeuerwehr Elend“."""
     n = re.sub(r"\bOr(?:t|st)feuerwehr\b", "Ortsfeuerwehr", name)
     m = re.search(r"\b(Ortsfeuerwehr|Löschgruppe)\b.*", n)
     return m.group(0).strip() if m else n.strip()
@@ -57,7 +60,7 @@ def eintraege(elemente: list[dict], gemeinden: list[dict], verorten) -> tuple[li
     roh.sort(key=lambda x: (-bool(x["name"]), -x["n_tags"], x["osm"]))
     aktiv: list[dict] = []
     for x in roh:
-        dup = next((a for a in aktiv if math.hypot((a["lat"] - x["lat"]) * 111.2, (a["lon"] - x["lon"]) * KM_LON) < 0.15), None)
+        dup = next((a for a in aktiv if km(a, x) < 0.15), None)
         if dup:
             for k in ("web", "facebook", "instagram", "strasse", "plz_ort"):
                 dup[k] = dup[k] or x[k]
@@ -123,6 +126,8 @@ def uebersicht(aktiv: list[dict], pruefen: list[dict], gemeinden: list[dict], st
         f'<li>{e(x["name"] or x["kurz"])}, {e(x["ort"])}: {e(x["grund"])} · '
         f'<a href="https://www.openstreetmap.org/{x["osm"]}">ansehen</a></li>' for x in pruefen)
     unvollst = [x for x in aktiv if x["fehlt"]]
+    mlat = sum(x["lat"] for x in aktiv) / max(1, n)
+    mlon = sum(x["lon"] for x in aktiv) / max(1, n)
     punkte = json.dumps([[x["lat"], x["lon"], x["kurz"], x["ort"], x["i"], int(x["werk"])] for x in aktiv],
                         ensure_ascii=False, separators=(",", ":"))
 
@@ -133,7 +138,7 @@ def uebersicht(aktiv: list[dict], pruefen: list[dict], gemeinden: list[dict], st
 <div class="kacheln">
   <div class="kachel"><span class="zahl">{n}</span><span>Feuerwehrhäuser</span></div>
   <div class="kachel"><span class="zahl">{len(je_g)}</span><span>von {len(gemeinden)} Gemeinden</span></div>
-  <div class="kachel"><span class="zahl">{werk}</span><span>{"Werkfeuerwehr" if werk == 1 else "Werkfeuerwehren"}</span></div>
+  {f'<div class="kachel"><span class="zahl">{werk}</span><span>{"Werkfeuerwehr" if werk == 1 else "Werkfeuerwehren"}</span></div>' if werk else f'<div class="kachel"><span class="zahl">{mit_adr}</span><span>mit Adresse</span></div>'}
   <div class="kachel"><span class="zahl">{mit_web}</span><span>mit Website oder Social Media</span></div>
 </div>
 
@@ -159,7 +164,11 @@ def uebersicht(aktiv: list[dict], pruefen: list[dict], gemeinden: list[dict], st
 {f'<h3>Bitte prüfen</h3><ul class="eintraege">{pruef_html}</ul><p class="klein">Diese Einträge erscheinen nicht auf der Karte.</p>' if pruefen else ""}
 <details><summary>{len(ohne)} Ortsteile ohne eingetragenes Feuerwehrhaus</summary>
 <p>Nicht jeder Ortsteil hat eine eigene Feuerwehr, oft rückt die Wehr aus dem Nachbarort aus. Gibt es in einem dieser Orte doch ein Feuerwehrhaus, fehlt es vermutlich nur in OpenStreetMap: {ohne_html}.</p></details>
-<p class="klein">Änderungen in OpenStreetMap erscheinen hier nach der nächsten wöchentlichen Aktualisierung. Ohne eigenes Konto geht es über einen <a href="https://www.openstreetmap.org/note/new#map=10/52.2/11.35" rel="nofollow">Hinweis an der Karte</a>.</p>
+<p class="klein">Änderungen in OpenStreetMap erscheinen hier nach der nächsten wöchentlichen Aktualisierung. Ohne eigenes Konto geht es über einen <a href="https://www.openstreetmap.org/note/new#map=10/{mlat:.2f}/{mlon:.2f}" rel="nofollow">Hinweis an der Karte</a>.</p>
+</section>
+
+<section aria-labelledby="h-wald"><h2 id="h-wald">Waldbrand im Gebirge</h2>
+<p>Im Harz ist ein Waldbrand eine besondere Aufgabe. Seit den Dürrejahren ab 2018 sind große Fichtenwälder abgestorben, trockenes Totholz brennt schnell, und viele Hänge im Oberharz sind steil und nur über schmale Wege erreichbar. In den letzten Jahren brannte es mehrfach großflächig rund um den Brocken. Dann rücken Wehren aus dem ganzen Landkreis und darüber hinaus an, oft unterstützt aus der Luft. Wie trocken der Boden gerade ist, zeigt der <a href="/duerre/">Dürremonitor</a>, wie sich das Klima am Gipfel verändert, die Seite <a href="/brocken/">Klima am Brocken</a>.</p>
 </section>
 
 <section aria-labelledby="h-einsatz"><h2 id="h-einsatz">Und die Einsätze?</h2>

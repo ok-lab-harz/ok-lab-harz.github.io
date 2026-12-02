@@ -23,7 +23,7 @@
       }).addTo(map);
       map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
       map.on("click focus", () => map.scrollWheelZoom.enable());
-      map.setView([52.2, 11.35], 9);
+      map.setView([51.8, 11], 9);
       layer = L.layerGroup().addTo(map);
       JSON.parse($("fw-daten").textContent).forEach(([lat, lon, name, ort, i, werk]) => {
         const m = L.circleMarker([lat, lon], { radius: 7, color: "#fff", weight: 1.5, fillColor: werk ? "#5a6575" : ROT, fillOpacity: 0.95 });
@@ -60,6 +60,6 @@
 
     $("fw-filter").addEventListener("input", () => anwenden(true));
     $("fw-filter").addEventListener("submit", (ev) => ev.preventDefault());
-    anwenden(Boolean($("fw-g").value));
+    anwenden(true);
   });
 })();
