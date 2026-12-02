@@ -63,7 +63,7 @@ Dann http://localhost:8000 aufrufen.
 
 1. Organisation `ok-lab-harz` und Repository `ok-lab-harz.github.io` sind angelegt, Pages läuft von `main`.
 2. Heißen Organisation oder Repository anders, `REPO` in `scripts/region.py` sowie die GitHub-Links in den statischen Seiten anpassen.
-3. Die Basis-URL ist bereits `https://oklab-harz.de` (Wunsch-Domain, noch nicht registriert). Nach der Registrierung eine Datei `CNAME` mit `oklab-harz.de` anlegen und die Domain in *Settings → Pages* eintragen. Bis dahin zeigen Canonical-Links und Sitemap auf die noch nicht erreichbare Domain.
+3. Die Domain `oklab-harz.de` ist über die Datei `CNAME` und *Settings → Pages* eingerichtet, die Basis-URL steht in `scripts/region.py`.
 
 Die Seite lädt bewusst keine externen Schriften oder Skripte, nur auf Kartenseiten die Kacheln von OpenStreetMap.
 
