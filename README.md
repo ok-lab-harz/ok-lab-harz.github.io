@@ -20,7 +20,7 @@ Die von Hand gepflegten Seiten (`index.html`, `impressum.html`, `datenschutz.htm
 | Pfad | Inhalt |
 | --- | --- |
 | `index.html`, `css/`, `assets/` | Statische Website des Labs |
-| `impressum.html`, `datenschutz.html` | Pflichtseiten (Kontakt vorläufig info@oklab-boerde.de, nach Registrierung von oklab-harz.de tauschen) |
+| `impressum.html`, `datenschutz.html` | Pflichtseiten |
 | `docs/projektideen.md` | Projektideen für den Harz |
 | `orte/`, `betriebe/`, `leben/` | Ortssteckbriefe, Betriebe-Karte mit Karten-Check, „Leben im Harz“ (erzeugt von `scripts/orte/`, siehe [orte/README.md](orte/README.md)) |
 | `wahlen/` | Wahlatlas: alle Landtags-, Bundestags- und Europawahlen seit 1990 je Gemeinde, über die Nachfolge-AGS des Statistischen Landesamts auf die heutigen 20 Gemeinden umgerechnet (erzeugt von `scripts/wahlen/build.py`, nur nach neuen Wahlen) |
