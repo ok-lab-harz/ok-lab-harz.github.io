@@ -25,12 +25,13 @@ Die von Hand gepflegten Seiten (`index.html`, `impressum.html`, `datenschutz.htm
 | `orte/`, `betriebe/`, `leben/` | Ortssteckbriefe, Betriebe-Karte mit Karten-Check, „Leben im Harz“ (erzeugt von `scripts/orte/`, siehe [orte/README.md](orte/README.md)) |
 | `wahlen/` | Wahlatlas: alle Landtags-, Bundestags- und Europawahlen seit 1990 je Gemeinde, über die Nachfolge-AGS des Statistischen Landesamts auf die heutigen 20 Gemeinden umgerechnet (erzeugt von `scripts/wahlen/build.py`, nur nach neuen Wahlen) |
 | `duerre/` | Dürremonitor: tägliche Bodenfeuchte des DWD für Quedlinburg, Huy-Pabstorf, Wernigerode und Harzgerode (erzeugt von `scripts/duerre/build.py`) |
+| `brocken/` | Klima am Brocken: DWD-Reihe seit 1896 im Vergleich mit Quedlinburg (erzeugt von `scripts/brocken/build.py`) |
 | `quiz/` | Harz-Quiz: Gemeinden, Ortsteile und Orte auf der Karte finden (erzeugt von `scripts/quiz/build.py`) |
 | `unfallatlas/` | Unfallatlas (Karte, Daten, eigene [README](unfallatlas/README.md)), aufbereitet von `scripts/unfallatlas/build.py` |
 | `energiewende/` | Energiewende-Monitor, Daten von `scripts/fetch_mastr.py` |
 | `assets/gemeinden.geojson` | Vereinfachte Gemeindegrenzen (VG250) für Wahlatlas und Quiz, erzeugt von `scripts/orte/build.py` |
 | `sitemap.xml`, `robots.txt` | Für Suchmaschinen (Sitemap wird von `scripts/orte/build.py` erzeugt) |
-| `.github/workflows/` | Automatische Aktualisierung: Dürre täglich, Orte und Quiz wöchentlich, Energiewende monatlich, Unfallatlas jährlich |
+| `.github/workflows/` | Automatische Aktualisierung: Dürre und Brocken täglich, Orte und Quiz wöchentlich, Energiewende monatlich, Unfallatlas jährlich |
 | `logo/` | Logo als SVG |
 
 Noch nicht eingeschaltet (`MODULE` in `scripts/region.py`): Veranstaltungen, Feuerwehren, Hofläden, Zeitschichten, Ratskarte.
@@ -44,6 +45,7 @@ python scripts/orte/fetch.py        # OSM (Overpass) und VG250, höchstens einma
 python scripts/fetch_mastr.py       # Energiewende
 python scripts/unfallatlas/build.py # Unfallatlas
 python scripts/duerre/build.py      # Dürremonitor
+python scripts/brocken/build.py     # Klima am Brocken
 python scripts/wahlen/build.py      # Wahlatlas (braucht assets/gemeinden.geojson)
 python scripts/orte/build.py        # Seiten, Gemeindegrenzen und Sitemap (nach dem Wahlatlas noch einmal)
 python scripts/quiz/build.py        # Quiz

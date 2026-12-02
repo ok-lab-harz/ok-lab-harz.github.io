@@ -1,0 +1,32 @@
+/* Klima am Brocken (nutzt die Grafik-Grundlagen aus duerre.css) */
+:root {
+  --kl-gipfel: #2a78d6;      /* Kategorie 1: Brocken */
+  --kl-vorland: #eb6834;     /* Kategorie 2: Quedlinburg */
+  /* Divergierend Blau <-> Rot, neutrale graue Mitte, je Arm vier Stufen */
+  --kl-d-4: #0d366b; --kl-d-3: #1c5cab; --kl-d-2: #5598e7; --kl-d-1: #b7d3f6;
+  --kl-d0: #f0efec;
+  --kl-d1: #f6c7c2; --kl-d2: #e98179; --kl-d3: #c93a37; --kl-d4: #7f1d1d;
+  --kl-luecke: #d9d7d0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --kl-gipfel: #3987e5;
+    --kl-vorland: #d95926;
+    --kl-d-4: #9ec5f4; --kl-d-3: #5598e7; --kl-d-2: #256abf; --kl-d-1: #184f95;
+    --kl-d0: #383835;
+    --kl-d1: #8a2a28; --kl-d2: #c93a37; --kl-d3: #ec7a72; --kl-d4: #f8c3be;
+    --kl-luecke: #2c2c2a;
+  }
+}
+
+.kl-streifen svg rect.leer { fill: var(--kl-luecke); }
+.kl-skala { display: flex; align-items: center; gap: 0; margin: 10px 0 0; font-size: .82rem; color: var(--muted); flex-wrap: wrap; }
+.kl-skala span.f { display: inline-block; width: 26px; height: 12px; }
+.kl-skala .t { margin: 0 8px; }
+.kl-skala .g { display: inline-flex; align-items: center; white-space: nowrap; }
+.kl-skala .g .t:first-child { margin-left: 0; }
+@media (max-width: 520px) { .kl-skala span.f { width: 18px; } }
+
+.kl-tabelle { margin-bottom: 18px; }
+.kl-tabelle th:first-child { white-space: normal; min-width: 12em; }
+.dm-tabelle.kl-tabelle td:nth-child(6) { text-align: right; }

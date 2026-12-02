@@ -56,6 +56,10 @@ MASTR_LANDKREIS = "Harz"                                   # Marktstammdatenregi
 # Pendelziele für „Leben im …“ (Luftlinie zum Hauptbahnhof): id, Name, Länge, Breite
 ZIELE = [("magdeburg", "Magdeburg", 11.6271, 52.1306), ("braunschweig", "Braunschweig", 10.5401, 52.2524)]
 
+# Klima am Brocken: lange Klimareihen (DWD-Klima-Tageswerte): id, Name, Höhe in m
+KLIMA_GIPFEL = (722, "Brocken", 1135)
+KLIMA_VORLAND = (4032, "Quedlinburg", 142)
+
 # Dürremonitor: DWD-Stationen mit Bodenfeuchte (derived_germany/soil): id, Name, Lage, Breite, Länge.
 # Die erste ist die Hauptstation für die Texte (Quedlinburg: Harzvorland, Reihe seit 1945).
 # Der Brocken (722) hat keine Bodenfeuchte-Reihe; er misst nur Klima.
