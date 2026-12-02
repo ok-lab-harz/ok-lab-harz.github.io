@@ -1,0 +1,12 @@
+/* Wald im Harz (nutzt duerre.css und wasser.css) */
+:root { --wa-bar: #2a78d6; --wa-andere: #c3c2b7; }
+@media (prefers-color-scheme: dark) { :root { --wa-bar: #3987e5; --wa-andere: #52514e; } }
+
+.wa-vergleich { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.wa-vergleich li { display: grid; grid-template-columns: minmax(8em, 13em) 1fr 3.5em; align-items: center; gap: 10px; font-size: .92rem; }
+.wa-vergleich .b { height: 14px; background: transparent; }
+.wa-vergleich .b span { display: block; height: 100%; background: var(--wa-andere); border-radius: 0 4px 4px 0; min-width: 2px; }
+.wa-vergleich li.hier { font-weight: 700; }
+.wa-vergleich li.hier .b span { background: var(--wa-bar); }
+.wa-vergleich .w { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .wa-vergleich li { grid-template-columns: 7.5em 1fr 3em; font-size: .85rem; } }

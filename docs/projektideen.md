@@ -16,6 +16,7 @@ Status-Legende: 💡 Idee · 🔨 In Arbeit · ✅ Läuft
 | Klima am Brocken | `brocken/` | DWD (GeoNutzV) | täglich |
 | Feuerwehren im Harz | `feuerwehr/` | OpenStreetMap (ODbL) | wöchentlich |
 | Talsperren und Wasser | `wasser/` | DWD, Wikidata (CC0), OSM | täglich |
+| Wald im Harz | `wald/` | Global Forest Watch (CC BY 4.0) | monatlich geprüft |
 | Harz-Quiz | `quiz/` | VG250, OpenStreetMap | wöchentlich |
 | Unfallatlas Harz | `unfallatlas/` | Unfallatlas der Statistischen Ämter (dl-de/by-2-0) | jährlich im August |
 | Energiewende-Monitor Harz | `energiewende/` | Marktstammdatenregister (dl-de/by-2-0) | monatlich |
@@ -31,7 +32,7 @@ Der Code dafür liegt im Repository des OK Lab Börde. Die Module sind in `scrip
 
 ## Harz-eigene Ideen 💡
 
-- **Waldzustand und Borkenkäfer im Oberharz:** Waldzustandsbericht Sachsen-Anhalt, Copernicus/Sentinel-2. Datenquelle und Lizenz prüfen.
+- **Wald genauer:** Baumverlust je Gemeinde oder als Karte aus Satellitenbildern (Sentinel-2, Europäische Waldstörungskarte, CC BY). Braucht Rasterverarbeitung (GDAL/rasterio), also eine Ausnahme von der Standardbibliothek-Regel.
 - **Füllstände und Pegel live:** Talsperrenbetrieb Sachsen-Anhalt und LHW (Hochwasservorhersagezentrale) um offene Lizenz bzw. Schnittstelle bitten; bisher nur verlinkt auf `/wasser/`.
 - **Tourismus in Zahlen:** Gäste und Übernachtungen je Gemeinde (Statistisches Landesamt). Neutral darstellen, ohne einzelne Betriebe hervorzuheben.
 - **Welterbe und Harzer Schmalspurbahn:** Fahrplan-Erreichbarkeit (GTFS/DELFI) für Bus, Bahn und HSB.

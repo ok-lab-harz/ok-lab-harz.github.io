@@ -1082,7 +1082,7 @@ def main() -> None:
 
     # Sitemap für die ganze Website
     fest = ["/", "/energiewende/", "/unfallatlas/", "/feedback/"]
-    for extra in ("ratskarte", "veranstaltungen", "zeitschichten", "duerre", "brocken", "wasser", "wahlen", "quiz"):
+    for extra in ("ratskarte", "veranstaltungen", "zeitschichten", "duerre", "brocken", "wasser", "wald", "wahlen", "quiz"):
         if R.MODULE.get(extra, True) and (ROOT / extra / "index.html").exists():
             fest.append(f"/{extra}/")
     fest += sorted(f"/wahlen/{d.name}/" for d in (ROOT / "wahlen").glob("*/") if (d / "index.html").exists())

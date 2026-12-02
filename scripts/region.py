@@ -60,6 +60,12 @@ ZIELE = [("magdeburg", "Magdeburg", 11.6271, 52.1306), ("braunschweig", "Braunsc
 KLIMA_GIPFEL = (722, "Brocken", 1135)
 KLIMA_VORLAND = (4032, "Quedlinburg", 142)
 
+# Wald: Global Forest Watch (GADM 3.6) – Land und Kreis; Namen der Kreise im Land in GADM-Reihenfolge
+GFW_ISO, GFW_ADM1, GFW_ADM2 = "DEU", 13, 7
+GFW_KREISE = ["Altmarkkreis Salzwedel", "Anhalt-Bitterfeld", "Börde", "Burgenlandkreis", "Dessau-Roßlau",
+              "Halle (Saale)", "Harz", "Jerichower Land", "Magdeburg", "Mansfeld-Südharz", "Saalekreis",
+              "Salzlandkreis", "Stendal", "Wittenberg"]
+
 # Dürremonitor: DWD-Stationen mit Bodenfeuchte (derived_germany/soil): id, Name, Lage, Breite, Länge.
 # Die erste ist die Hauptstation für die Texte (Quedlinburg: Harzvorland, Reihe seit 1945).
 # Der Brocken (722) hat keine Bodenfeuchte-Reihe; er misst nur Klima.
