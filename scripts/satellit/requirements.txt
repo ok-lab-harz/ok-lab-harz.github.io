@@ -1,0 +1,3 @@
+# Nur für scripts/satellit/: Rasterdaten (GeoTIFF) lesen. Alle anderen Skripte brauchen nichts davon.
+rasterio>=1.4
+numpy>=2.0

@@ -28,7 +28,7 @@ Die von Hand gepflegten Seiten (`index.html`, `impressum.html`, `datenschutz.htm
 | `duerre/` | Dürremonitor: tägliche Bodenfeuchte des DWD für Quedlinburg, Huy-Pabstorf, Wernigerode und Harzgerode (erzeugt von `scripts/duerre/build.py`) |
 | `brocken/` | Klima am Brocken: DWD-Reihe seit 1896 im Vergleich mit Quedlinburg (erzeugt von `scripts/brocken/build.py`) |
 | `wasser/` | Talsperren und Wasser: Steckbriefe (Wikidata), Niederschlag Brocken (DWD), Bergbauteiche (erzeugt von `scripts/wasser/build.py`) |
-| `wald/` | Wald im Harz: Baumverlust je Jahr seit 2001 aus Global Forest Watch (erzeugt von `scripts/wald/build.py`, monatlich geprüft) |
+| `wald/` | Wald im Harz: Baumverlust je Jahr seit 2001 aus Global Forest Watch, Karte und Gemeinden aus Satellitendaten (erzeugt von `scripts/satellit/build.py` und `scripts/wald/build.py`, monatlich geprüft) |
 | `quiz/` | Harz-Quiz: Gemeinden, Ortsteile und Orte auf der Karte finden (erzeugt von `scripts/quiz/build.py`) |
 | `unfallatlas/` | Unfallatlas (Karte, Daten, eigene [README](unfallatlas/README.md)), aufbereitet von `scripts/unfallatlas/build.py` |
 | `energiewende/` | Energiewende-Monitor, Daten von `scripts/fetch_mastr.py` |
@@ -50,11 +50,26 @@ python scripts/unfallatlas/build.py # Unfallatlas
 python scripts/duerre/build.py      # Dürremonitor
 python scripts/brocken/build.py     # Klima am Brocken
 python scripts/wasser/build.py      # Talsperren und Wasser
-python scripts/wald/build.py        # Wald im Harz
+python scripts/wald/build.py        # Wald im Harz (Karte und Gemeinden vorher mit scripts/satellit/, siehe Sonderregel)
 python scripts/wahlen/build.py      # Wahlatlas (braucht assets/gemeinden.geojson)
 python scripts/orte/build.py        # Seiten, Gemeindegrenzen und Sitemap (nach dem Wahlatlas noch einmal)
 python scripts/quiz/build.py        # Quiz
 ```
+
+### Sonderregel: Satellitendaten
+
+Alle Skripte kommen mit der Python-Standardbibliothek aus, mit einer Ausnahme: `scripts/satellit/` wertet
+Satellitenbilder (GeoTIFF-Raster) aus und braucht dafür `rasterio` und `numpy`. Diese Pakete muss man einmalig
+nachinstallieren, am besten in einer eigenen Umgebung:
+
+```bash
+python -m venv .venv-satellit
+.venv-satellit/bin/pip install -r scripts/satellit/requirements.txt      # Windows: .venv-satellit\Scripts\pip
+.venv-satellit/bin/python scripts/satellit/build.py                      # Windows: .venv-satellit\Scripts\python
+```
+
+Der zugehörige Workflow installiert die Pakete selbst. Neue Skripte sollen weiter ohne Zusatzpakete auskommen;
+die Ausnahme gilt nur, wenn Rasterdaten anders nicht auszuwerten sind.
 
 ## Website lokal ansehen
 

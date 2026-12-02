@@ -67,7 +67,30 @@
     });
   }
 
+  // Karte: Flächen mit Baumverlust als Bild über OpenStreetMap, dazu Gemeindegrenzen
+  function karte() {
+    const box = document.getElementById("wa-karte-box"), daten = document.getElementById("wa-karte-daten");
+    if (!box || !daten || typeof L === "undefined") return;
+    const k = JSON.parse(daten.textContent);
+    const map = L.map(box, { scrollWheelZoom: false });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 16, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> · Waldverlust: Hansen/UMD, CC BY 4.0',
+    }).addTo(map);
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+    map.on("click focus", () => map.scrollWheelZoom.enable());
+    const grenzen = [k.sw, k.no];
+    L.imageOverlay(k.bild, grenzen, { opacity: 0.9, alt: "Flächen mit Baumverlust seit 2001" }).addTo(map);
+    map.fitBounds(grenzen);
+    fetch("/assets/gemeinden.geojson").then((r) => r.json()).then((g) => {
+      L.geoJSON(g, {
+        style: { color: "#52514e", weight: 1, fill: false, opacity: 0.7 },
+        onEachFeature: (f, l) => l.bindTooltip(f.properties.name, { sticky: true }),
+      }).addTo(map);
+    }).catch(() => {});
+  }
+
   async function start() {
+    karte();
     const box = document.getElementById("wa-chart");
     if (!box) return;
     let d;

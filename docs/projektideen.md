@@ -32,7 +32,6 @@ Der Code dafür liegt im Repository des OK Lab Börde. Die Module sind in `scrip
 
 ## Harz-eigene Ideen 💡
 
-- **Wald genauer:** Baumverlust je Gemeinde oder als Karte aus Satellitenbildern (Sentinel-2, Europäische Waldstörungskarte, CC BY). Braucht Rasterverarbeitung (GDAL/rasterio), also eine Ausnahme von der Standardbibliothek-Regel.
 - **Füllstände und Pegel live:** Talsperrenbetrieb Sachsen-Anhalt und LHW (Hochwasservorhersagezentrale) um offene Lizenz bzw. Schnittstelle bitten; bisher nur verlinkt auf `/wasser/`.
 - **Tourismus in Zahlen:** Gäste und Übernachtungen je Gemeinde (Statistisches Landesamt). Neutral darstellen, ohne einzelne Betriebe hervorzuheben.
 - **Welterbe und Harzer Schmalspurbahn:** Fahrplan-Erreichbarkeit (GTFS/DELFI) für Bus, Bahn und HSB.

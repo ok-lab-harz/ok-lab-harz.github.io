@@ -10,7 +10,9 @@ import csv
 import datetime as dt
 import io
 import json
+import re
 import sys
+import unicodedata
 import time
 import urllib.parse
 import urllib.request
@@ -77,6 +79,15 @@ def laden() -> dict:
             "ursachen": {z["ursache"]: round(float(z["ha"])) for z in ursachen}}
 
 
+def slug(text: str) -> str:
+    """Wie in scripts/orte/build.py: URL-Name einer Gemeinde."""
+    t = text.lower()
+    for x, y in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        t = t.replace(x, y)
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:60].strip("-") or "eintrag"
+
+
 def de_zahl(x: float | None, n: int = 0) -> str:
     if x is None:
         return "–"
@@ -112,6 +123,49 @@ def erzeugen(d: dict) -> None:
         f'<span class="b"><span style="width:{100 * x["anteil"] / vmax:.1f}%"></span></span>'
         f'<span class="w">{de_zahl(x["anteil"])} %</span></li>' for x in vergleich)
     tab = "".join(f'<tr><th scope="row">{x["jahr"]}</th><td>{de_zahl(x["ha"])} ha</td></tr>' for x in reihe)
+
+    # Satellitenauswertung je Gemeinde (scripts/satellit/build.py, Sonderregel mit rasterio) – optional
+    sat_html, sat_karte = "", False
+    sat_pfad = OUT / "satellit.json"
+    if sat_pfad.exists():
+        sat = json.loads(sat_pfad.read_text("utf-8"))
+        gem = [g | {"verlust": sum(g["jahre"].values())} for g in sat["gemeinden"]]
+        gem = [g | {"anteil": 100 * g["verlust"] / g["wald2000_ha"] if g["wald2000_ha"] else 0} for g in gem]
+        gross = sorted((g for g in gem if g["wald2000_ha"] >= 500), key=lambda g: -g["anteil"])
+        klein = sorted(g["name"] for g in gem if g["wald2000_ha"] < 500)
+        gmax = max(g["anteil"] for g in gross)
+        zeilen = "".join(
+            f'<li><span class="n"><a href="/orte/{e(slug(g["name"]))}/">{e(g["name"])}</a></span>'
+            f'<span class="b"><span style="width:{100 * g["anteil"] / gmax:.1f}%"></span></span>'
+            f'<span class="w">{de_zahl(g["anteil"])} %</span></li>' for g in gross)
+        gtab = "".join(f'<tr><th scope="row">{e(g["name"])}</th><td>{de_zahl(g["wald2000_ha"])} ha</td>'
+                       f'<td>{de_zahl(g["verlust"])} ha</td><td>{de_zahl(g["anteil"])} %</td></tr>'
+                       for g in sorted(gem, key=lambda g: -g["verlust"]))
+        erst, zweit = gross[0], gross[1]
+        wenig = [g for g in gross if g["anteil"] < 5]
+        legende = "".join(f'<li><i style="background:{k["farbe"]}"></i>{e(k["name"])}</li>' for k in sat["karte"]["klassen"])
+        sat_karte = True
+        sat_html = f"""
+<section aria-labelledby="wa-karte">
+  <h2 id="wa-karte">Wo der Wald verschwand</h2>
+  <p>Jeder farbige Fleck ist eine Fläche, auf der laut Satellit seit 2001 die Baumkronen verschwunden sind, je dunkler, desto später. Am stärksten getroffen ist der Hochharz rund um den Brocken: In {e(erst['name'])} gingen {de_zahl(erst['anteil'])} % des Baumbestands von 2000 verloren, in {e(zweit['name'])} {de_zahl(zweit['anteil'])} %.{(' In ' + ', '.join(g['name'] for g in wenig) + ' blieb der Wald dagegen weitgehend erhalten. Dort im Vorland stehen vor allem Laubwälder, etwa die Buchenwälder am Huy.') if wenig else ''}</p>
+  <div class="wa-karte" id="wa-karte-box" role="region" aria-label="Karte der Flächen mit Baumverlust seit 2001"></div>
+  <ul class="dm-legende wa-legende" aria-label="Legende: Jahr des Verlusts">{legende}</ul>
+  <script type="application/json" id="wa-karte-daten">{json.dumps(sat['karte'], ensure_ascii=False)}</script>
+  <p class="klein">Satellitenbild ausgewertet in 30-m-Rastern, Kartengrundlage © OpenStreetMap-Mitwirkende.</p>
+</section>
+
+<section aria-labelledby="wa-gemeinden">
+  <h2 id="wa-gemeinden">Die Gemeinden im Vergleich</h2>
+  <figure class="dm-figur">
+    <ol class="wa-vergleich alle">{zeilen}</ol>
+    <figcaption>Verlust 2001–{sat['bis']} in Prozent des Baumbestands im Jahr 2000, Gemeinden mit mindestens 500 ha Baumbestand.{(' Mit weniger Wald: ' + ', '.join(klein) + '.') if klein else ''}</figcaption>
+  </figure>
+  <details class="ws-tabelle"><summary>Werte als Tabelle</summary>
+  <div class="dm-tabelle-wrap"><table class="dm-tabelle ws-tab"><thead><tr><th scope="col">Gemeinde</th><th scope="col">Baumbestand 2000</th><th scope="col">Verlust</th><th scope="col">Anteil</th></tr></thead><tbody>{gtab}</tbody></table></div>
+  </details>
+</section>
+"""
 
     faq = [
         ("Wie viel Wald hat der Harz verloren?",
@@ -190,6 +244,7 @@ def erzeugen(d: dict) -> None:
   </figure>
 </section>
 
+{sat_html}
 <section class="dm-text" aria-labelledby="wa-warum">
   <h2 id="wa-warum">Wie es dazu kam</h2>
   <h3>Ein Wald aus Fichten</h3>
@@ -222,6 +277,7 @@ def erzeugen(d: dict) -> None:
         beschreibung=(f"Wie viel Wald hat der Harz verloren? {de_zahl(gesamt)} ha Baumbestand seit {von}, {de_zahl(anteil)} % des "
                       f"Bestands von 2000. Satellitendaten je Jahr, Vergleich mit Sachsen-Anhalt, Ursachen und Neuwald."),
         pfad="/wald/", inhalt=inhalt, brotkrumen=[("Start", "/"), ("Wald", None)], jsonld=jsonld,
+        karte=sat_karte,
         extra_head=('<link rel="stylesheet" href="/assets/duerre.css">\n  <link rel="stylesheet" href="/assets/wasser.css">\n'
                     '  <link rel="stylesheet" href="/assets/wald.css">\n  <script defer src="/assets/wald.js"></script>'),
         quelle=quelle)

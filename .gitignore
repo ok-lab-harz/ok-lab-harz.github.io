@@ -13,3 +13,5 @@ scripts/duerre/.cache/
 scripts/wahlen/.cache/
 __pycache__/
 scripts/brocken/.cache/
+.venv*/
+scripts/satellit/.cache/

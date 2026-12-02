@@ -10,3 +10,8 @@
 .wa-vergleich li.hier .b span { background: var(--wa-bar); }
 .wa-vergleich .w { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 520px) { .wa-vergleich li { grid-template-columns: 7.5em 1fr 3em; font-size: .85rem; } }
+
+.wa-karte { height: min(65vh, 560px); border-radius: var(--radius); border: 1px solid var(--border); z-index: 0; margin: 12px 0 6px; }
+.wa-legende i { width: 14px; height: 14px; border: 0; border-radius: 3px; }
+.wa-vergleich .n a { color: inherit; }
+.wa-vergleich.alle .b span { background: var(--wa-bar); }
