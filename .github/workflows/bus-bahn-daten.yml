@@ -1,0 +1,43 @@
+name: Bus und Bahn aktualisieren
+
+on:
+  schedule:
+    - cron: "30 5 * * 1"   # montags; gtfs.de aktualisiert den Fahrplan mehrmals pro Woche
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bus-bahn-daten
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fahrplan (GTFS) laden und Fahrten im Kreis herausziehen
+        run: python scripts/bahn/extrakt.py
+
+      - name: Seite erzeugen
+        run: python scripts/bahn/build.py
+
+      - name: Änderungen committen
+        run: |
+          if git diff --quiet -- bus-bahn; then
+            echo "Keine Änderungen."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bus-bahn
+          git commit -m "Bus und Bahn aktualisieren ($(date -u +%Y-%m-%d))"
+          git pull --rebase
+          git push

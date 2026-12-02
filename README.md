@@ -29,12 +29,13 @@ Die von Hand gepflegten Seiten (`index.html`, `impressum.html`, `datenschutz.htm
 | `brocken/` | Klima am Brocken: DWD-Reihe seit 1896 im Vergleich mit Quedlinburg (erzeugt von `scripts/brocken/build.py`) |
 | `wasser/` | Talsperren und Wasser: Steckbriefe (Wikidata), Niederschlag Brocken (DWD), Bergbauteiche (erzeugt von `scripts/wasser/build.py`) |
 | `wald/` | Wald im Harz: Baumverlust je Jahr seit 2001 aus Global Forest Watch, Karte und Gemeinden aus Satellitendaten (erzeugt von `scripts/satellit/build.py` und `scripts/wald/build.py`, monatlich geprüft) |
+| `bus-bahn/` | Bus und Bahn: Abfahrten je Haltestelle werktags, samstags, sonntags aus dem GTFS-Fahrplan (erzeugt von `scripts/bahn/extrakt.py` und `scripts/bahn/build.py`, wöchentlich) |
 | `quiz/` | Harz-Quiz: Gemeinden, Ortsteile und Orte auf der Karte finden (erzeugt von `scripts/quiz/build.py`) |
 | `unfallatlas/` | Unfallatlas (Karte, Daten, eigene [README](unfallatlas/README.md)), aufbereitet von `scripts/unfallatlas/build.py` |
 | `energiewende/` | Energiewende-Monitor, Daten von `scripts/fetch_mastr.py` |
 | `assets/gemeinden.geojson` | Vereinfachte Gemeindegrenzen (VG250) für Wahlatlas und Quiz, erzeugt von `scripts/orte/build.py` |
 | `sitemap.xml`, `robots.txt` | Für Suchmaschinen (Sitemap wird von `scripts/orte/build.py` erzeugt) |
-| `.github/workflows/` | Automatische Aktualisierung: Dürre, Brocken und Wasser täglich, Orte und Quiz wöchentlich, Energiewende und Wald monatlich, Unfallatlas jährlich |
+| `.github/workflows/` | Automatische Aktualisierung: Dürre, Brocken und Wasser täglich, Orte, Quiz und Bus und Bahn wöchentlich, Energiewende und Wald monatlich, Unfallatlas jährlich |
 | `logo/` | Logo als SVG |
 
 Noch nicht eingeschaltet (`MODULE` in `scripts/region.py`): Veranstaltungen, Hofläden, Zeitschichten, Ratskarte.
@@ -50,6 +51,8 @@ python scripts/unfallatlas/build.py # Unfallatlas
 python scripts/duerre/build.py      # Dürremonitor
 python scripts/brocken/build.py     # Klima am Brocken
 python scripts/wasser/build.py      # Talsperren und Wasser
+python scripts/bahn/extrakt.py      # Bus und Bahn: Fahrpläne laden (Nahverkehr 335 MB, Regionalverkehr 15 MB) und Kreis herausziehen
+python scripts/bahn/build.py        # Bus und Bahn: Seite
 python scripts/wald/build.py        # Wald im Harz (Karte und Gemeinden vorher mit scripts/satellit/, siehe Sonderregel)
 python scripts/wahlen/build.py      # Wahlatlas (braucht assets/gemeinden.geojson)
 python scripts/orte/build.py        # Seiten, Gemeindegrenzen und Sitemap (nach dem Wahlatlas noch einmal)
@@ -95,6 +98,7 @@ Die Seite lädt bewusst keine externen Schriften oder Skripte, nur auf Kartensei
 - Bodenfeuchte und Klima: Deutscher Wetterdienst, Nutzung nach GeoNutzV
 - Unfallatlas: Statistische Ämter des Bundes und der Länder, dl-de/by-2-0
 - Marktstammdatenregister: Bundesnetzagentur, dl-de/by-2-0
+- Fahrpläne: gtfs.de, Grundlage DELFI e.V., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Baumverlust: Hansen/UMD/Google/USGS/NASA über Global Forest Watch, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Talsperren-Zahlen: Wikidata, CC0. Füllstände und Pegel (Talsperrenbetrieb, LHW) sind nicht offen lizenziert und werden nur verlinkt.
 - Schriften Fraunces und Inter: selbst gehostet unter `assets/fonts/`, [SIL Open Font License 1.1](assets/fonts/)

@@ -17,6 +17,7 @@ Status-Legende: 💡 Idee · 🔨 In Arbeit · ✅ Läuft
 | Feuerwehren im Harz | `feuerwehr/` | OpenStreetMap (ODbL) | wöchentlich |
 | Talsperren und Wasser | `wasser/` | DWD, Wikidata (CC0), OSM | täglich |
 | Wald im Harz | `wald/` | Global Forest Watch (CC BY 4.0) | monatlich geprüft |
+| Bus und Bahn | `bus-bahn/` | gtfs.de / DELFI (CC BY 4.0) | wöchentlich |
 | Harz-Quiz | `quiz/` | VG250, OpenStreetMap | wöchentlich |
 | Unfallatlas Harz | `unfallatlas/` | Unfallatlas der Statistischen Ämter (dl-de/by-2-0) | jährlich im August |
 | Energiewende-Monitor Harz | `energiewende/` | Marktstammdatenregister (dl-de/by-2-0) | monatlich |
