@@ -1,11 +1,11 @@
 {
- "stand": "2026-11-28",
+ "stand": "2026-12-04",
  "landkreis": "Harz",
- "einheiten_gesamt": 23253,
+ "einheiten_gesamt": 23342,
  "aktuell": {
   "solar": {
-   "anzahl": 15001,
-   "mw": 496.9
+   "anzahl": 15048,
+   "mw": 497.37
   },
   "wind": {
    "anzahl": 100,
@@ -20,8 +20,8 @@
    "mw": 9.78
   },
   "speicher": {
-   "anzahl": 7086,
-   "mw": 140.33
+   "anzahl": 7124,
+   "mw": 140.69
   },
   "sonstige": {
    "anzahl": 272,
@@ -30,8 +30,8 @@
  },
  "planung": {
   "solar": {
-   "anzahl": 174,
-   "mw": 7.24
+   "anzahl": 172,
+   "mw": 7.23
   },
   "wind": {
    "anzahl": 38,
@@ -47,7 +47,7 @@
   },
   "speicher": {
    "anzahl": 77,
-   "mw": 17.99
+   "mw": 17.98
   },
   "sonstige": {
    "anzahl": 2,
@@ -56,16 +56,16 @@
  },
  "solar_art": {
   "Gebäudesolaranlage": {
-   "anzahl": 10583,
-   "mw": 260.55
+   "anzahl": 10623,
+   "mw": 261.0
   },
   "Freiflächensolaranlage": {
    "anzahl": 124,
    "mw": 231.48
   },
   "Steckerfertige Solaranlage (sog. Balkonkraftwerk)": {
-   "anzahl": 4294,
-   "mw": 4.87
+   "anzahl": 4301,
+   "mw": 4.88
   }
  },
  "verlauf": [
@@ -1196,13 +1196,13 @@
   },
   {
    "jahr": 2024,
-   "solar": 441.3,
+   "solar": 441.31,
    "wind": 270.76,
    "biomasse": 27.14,
    "wasser": 8.78,
    "speicher": 107.36,
    "sonstige": 23.45,
-   "zubau_solar": 86.01,
+   "zubau_solar": 86.03,
    "zubau_wind": 0.0,
    "zubau_biomasse": 0.0,
    "zubau_wasser": 0.0,
@@ -1211,32 +1211,32 @@
   },
   {
    "jahr": 2025,
-   "solar": 480.33,
+   "solar": 480.37,
    "wind": 244.65,
    "biomasse": 26.17,
    "wasser": 8.78,
-   "speicher": 130.47,
+   "speicher": 130.5,
    "sonstige": 23.02,
-   "zubau_solar": 39.22,
+   "zubau_solar": 39.23,
    "zubau_wind": 0.0,
    "zubau_biomasse": 0.0,
    "zubau_wasser": 0.0,
-   "zubau_speicher": 23.15,
+   "zubau_speicher": 23.18,
    "zubau_sonstige": 0.06
   },
   {
    "jahr": 2026,
-   "solar": 497.11,
+   "solar": 497.58,
    "wind": 186.8,
    "biomasse": 26.17,
    "wasser": 9.78,
-   "speicher": 140.33,
+   "speicher": 140.69,
    "sonstige": 23.01,
-   "zubau_solar": 16.93,
+   "zubau_solar": 17.37,
    "zubau_wind": 0.0,
-   "zubau_biomasse": 0.0,
+   "zubau_biomasse": 0.6,
    "zubau_wasser": 1.0,
-   "zubau_speicher": 9.91,
+   "zubau_speicher": 10.25,
    "zubau_sonstige": 0.05
   }
  ],
@@ -1244,35 +1244,35 @@
   {
    "name": "Falkenstein/Harz",
    "schluessel": "15085110",
-   "solar": 29.46,
+   "solar": 29.48,
    "wind": 67.95,
    "biomasse": 2.72,
    "wasser": 1.39,
-   "speicher": 1.51,
+   "speicher": 1.53,
    "sonstige": 0.02,
-   "anzahl": 879
+   "anzahl": 883
   },
   {
    "name": "Halberstadt",
    "schluessel": "15085135",
-   "solar": 86.41,
+   "solar": 86.44,
    "wind": 0.0,
    "biomasse": 4.8,
    "wasser": 0.06,
-   "speicher": 7.1,
+   "speicher": 7.13,
    "sonstige": 4.11,
-   "anzahl": 3240
+   "anzahl": 3246
   },
   {
    "name": "Osterwieck",
    "schluessel": "15085230",
-   "solar": 38.24,
+   "solar": 38.28,
    "wind": 36.0,
    "biomasse": 3.7,
    "wasser": 0.0,
-   "speicher": 3.28,
+   "speicher": 3.3,
    "sonstige": 0.04,
-   "anzahl": 1616
+   "anzahl": 1624
   },
   {
    "name": "Schwanebeck",
@@ -1288,57 +1288,57 @@
   {
    "name": "Thale",
    "schluessel": "15085330",
-   "solar": 50.93,
+   "solar": 50.96,
    "wind": 0.0,
    "biomasse": 1.82,
    "wasser": 7.38,
-   "speicher": 83.81,
+   "speicher": 83.86,
    "sonstige": 0.5,
-   "anzahl": 2110
+   "anzahl": 2118
   },
   {
    "name": "Quedlinburg",
    "schluessel": "15085235",
-   "solar": 56.26,
+   "solar": 56.3,
    "wind": 0.0,
    "biomasse": 1.18,
    "wasser": 0.0,
-   "speicher": 19.85,
+   "speicher": 19.87,
    "sonstige": 2.31,
-   "anzahl": 2068
+   "anzahl": 2076
   },
   {
    "name": "Nordharz",
    "schluessel": "15085227",
-   "solar": 45.64,
+   "solar": 45.66,
    "wind": 0.85,
    "biomasse": 0.6,
    "wasser": 0.0,
-   "speicher": 2.46,
+   "speicher": 2.51,
    "sonstige": 0.05,
-   "anzahl": 1139
+   "anzahl": 1143
   },
   {
    "name": "Blankenburg (Harz)",
    "schluessel": "15085055",
-   "solar": 32.43,
+   "solar": 32.47,
    "wind": 0.0,
    "biomasse": 2.02,
    "wasser": 0.03,
-   "speicher": 4.33,
+   "speicher": 4.35,
    "sonstige": 0.27,
-   "anzahl": 1963
+   "anzahl": 1972
   },
   {
    "name": "Wernigerode",
    "schluessel": "15085370",
-   "solar": 20.99,
+   "solar": 21.05,
    "wind": 0.0,
    "biomasse": 0.73,
    "wasser": 0.41,
-   "speicher": 4.71,
+   "speicher": 4.77,
    "sonstige": 12.44,
-   "anzahl": 2512
+   "anzahl": 2524
   },
   {
    "name": "Wegeleben",
@@ -1347,31 +1347,31 @@
    "wind": 20.0,
    "biomasse": 0.0,
    "wasser": 0.0,
-   "speicher": 0.49,
+   "speicher": 0.5,
    "sonstige": 0.0,
-   "anzahl": 279
+   "anzahl": 281
   },
   {
    "name": "Huy",
    "schluessel": "15085185",
-   "solar": 13.85,
+   "solar": 13.84,
    "wind": 11.1,
    "biomasse": 2.99,
    "wasser": 0.0,
    "speicher": 1.54,
    "sonstige": 0.1,
-   "anzahl": 846
+   "anzahl": 844
   },
   {
    "name": "Ballenstedt",
    "schluessel": "15085040",
-   "solar": 20.55,
+   "solar": 20.58,
    "wind": 0.0,
    "biomasse": 1.46,
    "wasser": 0.0,
-   "speicher": 1.82,
+   "speicher": 1.85,
    "sonstige": 0.15,
-   "anzahl": 1065
+   "anzahl": 1073
   },
   {
    "name": "Ditfurt",
@@ -1387,13 +1387,13 @@
   {
    "name": "Harzgerode",
    "schluessel": "15085145",
-   "solar": 13.96,
+   "solar": 13.97,
    "wind": 0.0,
    "biomasse": 0.0,
    "wasser": 0.0,
    "speicher": 1.59,
    "sonstige": 0.09,
-   "anzahl": 1065
+   "anzahl": 1068
   },
   {
    "name": "Harsleben",
@@ -1409,35 +1409,35 @@
   {
    "name": "Ilsenburg (Harz)",
    "schluessel": "15085190",
-   "solar": 8.57,
+   "solar": 8.66,
    "wind": 0.0,
    "biomasse": 0.0,
    "wasser": 0.0,
-   "speicher": 3.6,
+   "speicher": 3.63,
    "sonstige": 2.68,
-   "anzahl": 1361
+   "anzahl": 1367
   },
   {
    "name": "Oberharz am Brocken",
    "schluessel": "15085228",
-   "solar": 5.95,
+   "solar": 5.98,
    "wind": 0.0,
    "biomasse": 0.0,
    "wasser": 0.51,
-   "speicher": 2.23,
+   "speicher": 2.24,
    "sonstige": 0.22,
-   "anzahl": 1184
+   "anzahl": 1190
   },
   {
    "name": "Selke-Aue",
    "schluessel": "15085287",
-   "solar": 4.3,
+   "solar": 4.31,
    "wind": 0.0,
    "biomasse": 0.19,
    "wasser": 0.0,
-   "speicher": 0.31,
+   "speicher": 0.32,
    "sonstige": 0.0,
-   "anzahl": 207
+   "anzahl": 209
   },
   {
    "name": "Hedersleben",
@@ -1448,7 +1448,7 @@
    "wasser": 0.0,
    "speicher": 0.22,
    "sonstige": 0.0,
-   "anzahl": 131
+   "anzahl": 132
   },
   {
    "name": "Groß Quenstedt",
