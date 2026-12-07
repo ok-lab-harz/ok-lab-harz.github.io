@@ -40,6 +40,12 @@ BASIS_URL = "https://oklab-harz.de"                   # Domain, eingerichtet üb
 REPO = "ok-lab-harz/ok-lab-harz.github.io"            # GitHub-Organisation und Repository
 UA = "ok-lab-harz"                                    # Präfix für den User-Agent bei Datenabrufen
 
+# Einzelne Betriebsseiten und Branchenlisten nicht an Suchmaschinen geben. Rund 1.400 ähnliche Seiten aus OSM-Daten
+# haben Google ab dem 27.11.2026 dazu gebracht, fast das ganze OK Lab Börde aus dem Index zu nehmen; der Harz hat
+# denselben Aufbau. Die Seiten bleiben für Besucher erreichbar; im Index und in der Sitemap stehen nur Seiten mit
+# eigenständigem Inhalt (Betriebe-Übersicht je Gemeinde, Orte, Projektseiten).
+BETRIEBE_IN_SUCHMASCHINEN = False
+
 # Module, die es in diesem Lab (noch) nicht gibt: keine Links, keine Sitemap-Einträge, keine Seiten
 MODULE = {
     "veranstaltungen": False,
