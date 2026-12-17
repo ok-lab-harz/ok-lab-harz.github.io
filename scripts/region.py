@@ -53,6 +53,7 @@ MODULE = {
     "regional": False,
     "zeitschichten": False,
     "ratskarte": False,
+    "steine": True,
 }
 
 # ---------------------------------------------------------------- Datenquellen

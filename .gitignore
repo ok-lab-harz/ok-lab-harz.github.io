@@ -16,3 +16,4 @@ scripts/brocken/.cache/
 .venv*/
 scripts/satellit/.cache/
 scripts/bahn/.cache/
+scripts/steine/.cache/

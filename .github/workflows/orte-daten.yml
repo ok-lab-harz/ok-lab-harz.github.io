@@ -32,9 +32,15 @@ jobs:
       - name: Harz-Quiz erzeugen
         run: python scripts/quiz/build.py
 
+      - name: Steinerne Zeugen
+        continue-on-error: true      # Ausfall von Overpass oder Wikidata soll die übrigen Daten nicht blockieren
+        run: |
+          python scripts/steine/fetch.py
+          python scripts/steine/build.py
+
       - name: Änderungen committen
         run: |
-          git add -A betriebe orte leben feuerwehr quiz assets/gemeinden.geojson sitemap.xml
+          git add -A betriebe orte leben feuerwehr quiz steine assets/gemeinden.geojson sitemap.xml
           if git diff --cached --quiet; then
             echo "Keine Änderungen."
             exit 0

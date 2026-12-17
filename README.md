@@ -30,6 +30,7 @@ Die von Hand gepflegten Seiten (`index.html`, `impressum.html`, `datenschutz.htm
 | `wasser/` | Talsperren und Wasser: Steckbriefe (Wikidata), Niederschlag Brocken (DWD), Bergbauteiche (erzeugt von `scripts/wasser/build.py`) |
 | `wald/` | Wald im Harz: Baumverlust je Jahr seit 2001 aus Global Forest Watch, Karte und Gemeinden aus Satellitendaten (erzeugt von `scripts/satellit/build.py` und `scripts/wald/build.py`, monatlich geprüft) |
 | `bus-bahn/` | Bus und Bahn: Abfahrten je Haltestelle werktags, samstags, sonntags aus dem GTFS-Fahrplan (erzeugt von `scripts/bahn/extrakt.py` und `scripts/bahn/build.py`, wöchentlich) |
+| `steine/` | Steinerne Zeugen im Harz: Denkmale, Kreuze, Meilen- und Grenzsteine aus OSM mit Material, Inschrift und Entstehungszeit (erzeugt wöchentlich von `scripts/steine/`, Entstehungszeit teils aus Wikidata; übernommen aus dem OK Lab Börde) |
 | `quiz/` | Harz-Quiz: Gemeinden, Ortsteile und Orte auf der Karte finden (erzeugt von `scripts/quiz/build.py`) |
 | `unfallatlas/` | Unfallatlas (Karte, Daten, eigene [README](unfallatlas/README.md)), aufbereitet von `scripts/unfallatlas/build.py` |
 | `energiewende/` | Energiewende-Monitor, Daten von `scripts/fetch_mastr.py` |
