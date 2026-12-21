@@ -1,0 +1,66 @@
+/* Burgen, Schlösser und Ruinen: Karte, Gruppenfilter und Liste (erzeugte Seite unter /burgen/) */
+:root {
+  /* Farbe je Gruppe, auch für die Marker in assets/burgen.js */
+  --bg-burg: #1f4d3a;       /* Waldgrün wie die Hauptfarbe */
+  --bg-ruine: #b5542d;      /* Rost wie der Akzent */
+  --bg-burgstall: #6f6352;  /* Graubraun: nur noch Wall und Graben */
+  --bg-schloss: #2f5d8c;    /* Schieferblau */
+  --bg-gut: #8a6a12;        /* Ocker */
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg-burg: #5fa37f; --bg-ruine: #e08a5b; --bg-burgstall: #b3a690; --bg-schloss: #7fa7d6; --bg-gut: #d1ad4a; }
+}
+#bg-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
+#bg-filter[hidden] { display: none; }
+#bg-filter button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px;
+  font: inherit; cursor: pointer; border-radius: 999px;
+  border: 1px solid var(--muted); background: var(--card); color: var(--text);
+}
+#bg-filter button[aria-pressed="true"] { background: var(--blue-soft); border-color: var(--blue); font-weight: 600; }
+#bg-filter button[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+#bg-filter button[aria-pressed="false"] .bg-punkt { background: transparent; }
+.bg-zahl { font-size: .85rem; color: var(--muted); font-weight: 400; }
+.bg-punkt {
+  display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid var(--punkt); background: var(--punkt); vertical-align: -1px; margin-right: 6px;
+}
+#bg-filter .bg-punkt { margin-right: 0; }
+.bg-burg { --punkt: var(--bg-burg); }
+.bg-ruine { --punkt: var(--bg-ruine); }
+.bg-burgstall { --punkt: var(--bg-burgstall); background: transparent; border-style: dashed; }
+.bg-schloss { --punkt: var(--bg-schloss); }
+.bg-gut { --punkt: var(--bg-gut); }
+#bg-karte { height: min(65vh, 560px); border: 1px solid var(--border); border-radius: 8px; }
+#bg-anzahl { font-weight: 600; margin: 8px 0 0; }
+
+.bg-gemeinde h2 { margin-top: 1.6em; }
+.bg-liste {
+  list-style: none; padding: 0; margin: 0; display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+.bg-eintrag {
+  min-width: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--card);
+  padding: 12px; overflow-wrap: anywhere;
+}
+.bg-eintrag[hidden] { display: none; }
+.bg-eintrag h3 { font-size: 1.05rem; margin: 0 0 4px; }
+.bg-eintrag p { margin: 4px 0; }
+.bg-meta { font-size: .9rem; color: var(--muted); }
+.bg-links { font-size: .9rem; }
+.bg-links button {
+  border: 0; background: none; padding: 0; font: inherit; color: var(--blue); text-decoration: underline;
+  cursor: pointer;
+}
+.bg-bild { margin: -12px -12px 10px; }
+.bg-bild img {
+  display: block; width: 100%; height: 180px; object-fit: cover; border-radius: 8px 8px 0 0;
+  background: var(--bg-alt);
+}
+.bg-bild figcaption { font-size: .78rem; color: var(--muted); padding: 4px 12px 0; }
+.bg-pop h3 { font-size: 1.05rem; margin: 0 0 4px; color: #1c2b24; }  /* Leaflet-Popup bleibt hell, auch im dunklen Modus */
+.bg-pop a { color: #1f4d3a; }
+.bg-pop dl { margin: 6px 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: .9rem; }
+.bg-pop dt { color: #5a6575; }
+.bg-pop dd { margin: 0; }
+.bg-pop .bg-poplinks { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .9rem; margin: 8px 0 0; }

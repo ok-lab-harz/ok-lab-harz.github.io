@@ -23,7 +23,7 @@ MARKE = f" | {R.MARKE}"
 FUSS_PROJEKTE = [(t, u) for t, u in [
     ("Veranstaltungen", "/veranstaltungen/"), ("Feuerwehren", "/feuerwehr/"), ("Dürremonitor", "/duerre/"), ("Klima am Brocken", "/brocken/"), ("Talsperren und Wasser", "/wasser/"), ("Wald", "/wald/"),
     ("Wahlatlas", "/wahlen/"), (f"{R.REGION}-Quiz", "/quiz/"), (f"Leben {R.IN_REGION}", "/leben/"), ("Bus und Bahn", "/bus-bahn/"),
-    ("Hofläden", "/regional/"), ("Zeitschichten", "/zeitschichten/"), ("Steinerne Zeugen", "/steine/"), ("Unfallatlas", "/unfallatlas/"),
+    ("Hofläden", "/regional/"), ("Zeitschichten", "/zeitschichten/"), ("Steinerne Zeugen", "/steine/"), ("Burgen und Schlösser", "/burgen/"), ("Unfallatlas", "/unfallatlas/"),
     ("Energiewende", "/energiewende/"), ("Ratskarte", "/ratskarte/")] if R.MODULE.get(u.strip("/"), True)]
 
 
