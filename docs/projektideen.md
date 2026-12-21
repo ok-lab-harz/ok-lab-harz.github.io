@@ -19,6 +19,7 @@ Status-Legende: 💡 Idee · 🔨 In Arbeit · ✅ Läuft
 | Wald im Harz | `wald/` | Global Forest Watch (CC BY 4.0) | monatlich geprüft |
 | Bus und Bahn | `bus-bahn/` | gtfs.de / DELFI (CC BY 4.0) | wöchentlich |
 | Steinerne Zeugen im Harz | `steine/` | OpenStreetMap (ODbL), Wikidata (CC0) | wöchentlich |
+| Burgen und Schlösser im Harz | `burgen/` | OpenStreetMap (ODbL), Wikidata (CC0), Wikimedia Commons (je Bild) | monatlich |
 | Harz-Quiz | `quiz/` | VG250, OpenStreetMap | wöchentlich |
 | Unfallatlas Harz | `unfallatlas/` | Unfallatlas der Statistischen Ämter (dl-de/by-2-0) | jährlich im August |
 | Energiewende-Monitor Harz | `energiewende/` | Marktstammdatenregister (dl-de/by-2-0) | monatlich |

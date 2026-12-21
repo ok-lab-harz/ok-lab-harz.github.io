@@ -1,0 +1,43 @@
+name: Burgen aktualisieren
+
+on:
+  schedule:
+    - cron: "40 5 5 * *"   # monatlich am 5.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: burgen-daten
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Daten von OpenStreetMap, Wikidata und Commons laden
+        run: python scripts/burgen/fetch.py
+
+      - name: Seite erzeugen
+        run: python scripts/burgen/build.py
+
+      - name: Änderungen committen
+        run: |
+          git add burgen
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Burgen aktualisieren ($(date -u +%Y-%m-%d))"
+          git pull --rebase
+          git push

@@ -31,12 +31,13 @@ Die von Hand gepflegten Seiten (`index.html`, `impressum.html`, `datenschutz.htm
 | `wald/` | Wald im Harz: Baumverlust je Jahr seit 2001 aus Global Forest Watch, Karte und Gemeinden aus Satellitendaten (erzeugt von `scripts/satellit/build.py` und `scripts/wald/build.py`, monatlich geprüft) |
 | `bus-bahn/` | Bus und Bahn: Abfahrten je Haltestelle werktags, samstags, sonntags aus dem GTFS-Fahrplan (erzeugt von `scripts/bahn/extrakt.py` und `scripts/bahn/build.py`, wöchentlich) |
 | `steine/` | Steinerne Zeugen im Harz: Denkmale, Kreuze, Meilen- und Grenzsteine aus OSM mit Material, Inschrift und Entstehungszeit (erzeugt wöchentlich von `scripts/steine/`, Entstehungszeit teils aus Wikidata; übernommen aus dem OK Lab Börde) |
+| `burgen/` | Burgen und Schlösser im Harz: Burgen, Burgruinen, Burgställe, Schlösser, Gutshäuser und Rittergüter aus OSM und Wikidata mit Bild, Entstehungsjahr und Wikipedia-Link (erzeugt monatlich von `scripts/burgen/`, Entstehungsjahr aus Wikidata, Bilder von Wikimedia Commons) |
 | `quiz/` | Harz-Quiz: Gemeinden, Ortsteile und Orte auf der Karte finden (erzeugt von `scripts/quiz/build.py`) |
 | `unfallatlas/` | Unfallatlas (Karte, Daten, eigene [README](unfallatlas/README.md)), aufbereitet von `scripts/unfallatlas/build.py` |
 | `energiewende/` | Energiewende-Monitor, Daten von `scripts/fetch_mastr.py` |
 | `assets/gemeinden.geojson` | Vereinfachte Gemeindegrenzen (VG250) für Wahlatlas und Quiz, erzeugt von `scripts/orte/build.py` |
 | `sitemap.xml`, `robots.txt` | Für Suchmaschinen (Sitemap wird von `scripts/orte/build.py` erzeugt) |
-| `.github/workflows/` | Automatische Aktualisierung: Dürre, Brocken und Wasser täglich, Orte, Quiz und Bus und Bahn wöchentlich, Energiewende und Wald monatlich, Unfallatlas jährlich |
+| `.github/workflows/` | Automatische Aktualisierung: Dürre, Brocken und Wasser täglich, Orte, Quiz und Bus und Bahn wöchentlich, Energiewende, Wald und Burgen monatlich, Unfallatlas jährlich |
 | `logo/` | Logo als SVG |
 
 Noch nicht eingeschaltet (`MODULE` in `scripts/region.py`): Veranstaltungen, Hofläden, Zeitschichten, Ratskarte.
