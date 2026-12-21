@@ -1,6 +1,7 @@
 """Tests für den Abruf (ohne Netz)."""
 import sys
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -24,6 +25,20 @@ class OverpassTest(unittest.TestCase):
         gut = b'{"elements":[1]}'
         with mock.patch.object(fetch, "http", side_effect=[schlecht, gut]), mock.patch("time.sleep"):
             self.assertEqual(fetch.overpass("x"), {"elements": [1]})
+
+    def test_veralteter_server_ist_fehler(self):
+        jetzt = datetime(2026, 12, 21, 12, tzinfo=timezone.utc)
+        alt = b'{"osm3s":{"timestamp_osm_base":"2026-08-01T00:00:00Z"},"elements":[1]}'
+        frisch = b'{"osm3s":{"timestamp_osm_base":"2026-12-21T11:58:00Z"},"elements":[2]}'
+        with mock.patch.object(fetch, "http", side_effect=[alt, frisch]), mock.patch("time.sleep"), \
+                mock.patch.object(fetch, "_jetzt", return_value=jetzt):
+            self.assertEqual(fetch.overpass("x")["elements"], [2])
+
+    def test_datenstand_innerhalb_der_grenze_gilt(self):
+        jetzt = datetime(2026, 12, 21, 12, tzinfo=timezone.utc)
+        antwort = {"osm3s": {"timestamp_osm_base": "2026-12-19T13:00:00Z"}, "elements": []}
+        with mock.patch.object(fetch, "_jetzt", return_value=jetzt):
+            self.assertIs(fetch._overpass_pruefen(antwort), antwort)
 
 
 class OsmFilterTest(unittest.TestCase):

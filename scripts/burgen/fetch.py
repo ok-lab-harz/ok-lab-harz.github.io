@@ -19,6 +19,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
@@ -30,6 +31,7 @@ from build import BILDER, WD_KLASSEN, bild_datei, bild_info  # noqa: E402
 CACHE = HIER / ".cache"
 UA = {"User-Agent": f"{R.UA}-burgen/1.0 (+{R.BASIS_URL}/burgen/)"}
 OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+OVERPASS_MAX_ALTER = timedelta(days=2)
 SPARQL = "https://query.wikidata.org/sparql"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 
@@ -47,10 +49,21 @@ def _json(roh: bytes) -> dict:
     return json.loads(roh)
 
 
+def _jetzt() -> datetime:
+    return datetime.now(timezone.utc)
+
+
 def _overpass_pruefen(antwort: dict) -> dict:
-    """Overpass meldet Abbrüche (Timeout, Speicher) als 200 mit remark; das ist kein Ergebnis."""
+    """Overpass meldet Abbrüche (Timeout, Speicher) als 200 mit remark; das ist kein Ergebnis.
+    Ein Server mit veraltetem Datenstand (Ersatzserver hängen teils Monate zurück) gilt als Ausfall,
+    sonst gingen inzwischen in OSM ergänzte Angaben wieder verloren."""
     if "runtime error" in str(antwort.get("remark", "")).lower():
         raise ValueError(f"Overpass-Fehler: {antwort['remark'][:80]}")
+    stand = antwort.get("osm3s", {}).get("timestamp_osm_base")
+    if stand:
+        alter = _jetzt() - datetime.fromisoformat(stand.replace("Z", "+00:00"))
+        if alter > OVERPASS_MAX_ALTER:
+            raise ValueError(f"Overpass-Datenstand veraltet: {stand}")
     return antwort
 
 
