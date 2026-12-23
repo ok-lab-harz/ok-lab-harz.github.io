@@ -222,7 +222,11 @@ def erzeugen(rr: dict) -> None:
   <details class="ws-tabelle"><summary>Werte als Tabelle</summary>
   <div class="dm-tabelle-wrap"><table class="dm-tabelle ws-tab"><thead><tr><th scope="col">Monat</th><th scope="col">gemessen</th><th scope="col">üblich</th><th scope="col">Anteil</th></tr></thead><tbody>{tab}</tbody></table></div>
   </details>
-  <p class="klein">Aktuelle Füllstände: <a href="https://www.talsperrenbetrieb-lsa.de/wasserstaende-talsperren/">Wasserstände beim Talsperrenbetrieb Sachsen-Anhalt</a> · Pegel an Bode, Selke und Holtemme: <a href="https://hochwasservorhersage.sachsen-anhalt.de/messwerte/wasserstand">Hochwasservorhersagezentrale</a>. Beide Angebote stehen nicht unter einer offenen Lizenz, darum zeigen wir die Werte hier nicht selbst.</p>
+</section>
+
+<section aria-labelledby="ws-stand">
+  <h2 id="ws-stand">Aktuelle Füllstände und Pegelstände</h2>
+  <p>Füllstand der Rappbodetalsperre und der anderen Talsperren: <a href="https://www.talsperrenbetrieb-lsa.de/wasserstaende-talsperren/">Wasserstände beim Talsperrenbetrieb Sachsen-Anhalt</a> · Pegel an Bode, Selke und Holtemme: <a href="https://hochwasservorhersage.sachsen-anhalt.de/messwerte/wasserstand">Hochwasservorhersagezentrale</a>. Beide Angebote stehen nicht unter einer offenen Lizenz, darum zeigen wir die Werte hier nicht selbst.</p>
 </section>
 
 <section aria-labelledby="ws-karte">
@@ -278,8 +282,8 @@ def erzeugen(rr: dict) -> None:
     quelle = ('Daten: <a href="https://opendata.dwd.de/climate_environment/CDC/">Deutscher Wetterdienst</a> (Niederschlag, '
               'verändert), <a href="https://www.wikidata.org/">Wikidata</a> (CC0), Karte © OpenStreetMap-Mitwirkende. Ohne Gewähr.')
     html = seite(
-        titel=f"Talsperren und Wasser {R.IN_REGION}: Rappbode, Bode, Niederschlag | {R.MARKE}",
-        beschreibung=(f"Talsperren {R.IM_KREIS} von der Rappbodetalsperre bis Wendefurth, Flüsse, historische Bergbauteiche "
+        titel=f"Talsperren {R.IN_REGION}: Karte, Wasserstand, Rappbodetalsperre | {R.MARKE}",
+        beschreibung=(f"Alle Talsperren {R.IM_KREIS} auf der Karte, Links zu aktuellen Füllständen und Pegelständen "
                       f"und wie viel Niederschlag zuletzt auf dem {g_name} fiel."),
         pfad="/wasser/", inhalt=inhalt, brotkrumen=[("Start", "/"), ("Talsperren und Wasser", None)], jsonld=jsonld,
         karte=True,
